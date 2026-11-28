@@ -13,12 +13,15 @@ if (!base || !secret) {
   process.exit(1)
 }
 const facts = JSON.parse(readFileSync(new URL("../offer.facts.json", import.meta.url), "utf8"))
-// The fixtures carry this repository's sample SKU. A creator who replaces offer.facts.json with
-// their own product still has to be able to run this documented rehearsal, and the webhook accepts
-// only the configured sku_id, so the event is built with that SKU instead of the fixture's.
+// The fixtures carry this repository's sample SKU and fixed event/order ids. A creator who replaces
+// offer.facts.json still has to be able to run this documented rehearsal, and the webhook accepts
+// only the configured sku_id, so the event is built with that SKU. Ids are suffixed per run because
+// a server that already recorded the fixtures treats the next payment as a duplicate and never
+// returns a delivery token, which made the second run of the documented rehearsal fail.
+const runId = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`
 const fixture = (name) => {
   const event = JSON.parse(readFileSync(new URL(`../tests/fixtures/commerce/${name}.json`, import.meta.url), "utf8"))
-  return JSON.stringify({ ...event, sku: facts.sku_id })
+  return JSON.stringify({ ...event, id: `${event.id}_${runId}`, orderId: `${event.orderId}_${runId}`, sku: facts.sku_id })
 }
 const sign = (body) => "sha256=" + createHmac("sha256", secret).update(body, "utf8").digest("hex")
 const post = async (body) => {
