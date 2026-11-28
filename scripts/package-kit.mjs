@@ -8,7 +8,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..")
 const MANIFEST = "commercial/kit/kit.manifest.json"
 
 const git = (root, args) =>
-  execFileSync("git", args, { cwd: root, env: { ...process.env, GIT_LITERAL_PATHSPECS: "1" }, maxBuffer: 32 * 1024 * 1024, stdio: ["ignore", "pipe", "pipe"] })
+  execFileSync("git", args, { cwd: root, env: { ...process.env, TZ: "UTC", GIT_LITERAL_PATHSPECS: "1" }, maxBuffer: 32 * 1024 * 1024, stdio: ["ignore", "pipe", "pipe"] })
 const digest = (bytes) => createHash("sha256").update(bytes).digest("hex")
 
 /** Package the Commercial Kit from one clean commit. Never asserts a sale or a release. */
@@ -78,7 +78,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     const result = buildKit(args.length ? { output: args[1] } : {})
     console.log("Packaged " + result.receipt.files.length + " kit files from " + result.receipt.source.revision)
     console.log(result.directory)
-    console.log("PACKAGED_NOT_RELEASED — the kit is not for sale until checkout and delivery are proven")
+    console.log("PACKAGED_NOT_RELEASED ΓÇö the kit is not for sale until checkout and delivery are proven")
   } catch (error) {
     console.error(error.message)
     process.exitCode = 1
