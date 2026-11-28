@@ -15,7 +15,11 @@ concurrency:
 
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    # Pinned deliberately: ubuntu-latest moved to 26.04, where Playwright 1.58.2 refuses to
+    # install Chromium ("Playwright does not support chromium on ubuntu26.04-x64"). That made
+    # the browser-evidence step fail for every non-draft PR. 24.04 is the newest image the
+    # pinned Playwright supports; move this when Playwright ships 26.04 support.
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - name: Check out repository
