@@ -12,7 +12,14 @@ if (!base || !secret) {
   console.error("Usage: COMMERCE_WEBHOOK_SECRET=<secret> node scripts/commerce-rehearsal.mjs <base-url>")
   process.exit(1)
 }
-const fixture = (name) => readFileSync(new URL(`../tests/fixtures/commerce/${name}.json`, import.meta.url), "utf8")
+const facts = JSON.parse(readFileSync(new URL("../offer.facts.json", import.meta.url), "utf8"))
+// The fixtures carry this repository's sample SKU. A creator who replaces offer.facts.json with
+// their own product still has to be able to run this documented rehearsal, and the webhook accepts
+// only the configured sku_id, so the event is built with that SKU instead of the fixture's.
+const fixture = (name) => {
+  const event = JSON.parse(readFileSync(new URL(`../tests/fixtures/commerce/${name}.json`, import.meta.url), "utf8"))
+  return JSON.stringify({ ...event, sku: facts.sku_id })
+}
 const sign = (body) => "sha256=" + createHmac("sha256", secret).update(body, "utf8").digest("hex")
 const post = async (body) => {
   const response = await fetch(new URL("/api/commerce/webhook", base), {
