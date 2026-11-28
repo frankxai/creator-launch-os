@@ -6,14 +6,14 @@
   "records": [
     {
       "route": "/",
-      "revision": "7d25fb274b63f22d57380798edf402eac4e0f9c9",
+      "revision": "99073b5b95439b0aa9ffddcd8f47683b4260e276",
       "viewport": {
         "width": 320,
         "height": 844
       },
       "dpr": 1,
       "sha256": "7401dbbbaec3de4c000c97cf2b5e0854e3e96e6af77ce583eed7e93bf163a139",
-      "bytes": 667270,
+      "bytes": 668533,
       "mime": "image/png",
       "fonts": [
         {
@@ -30,21 +30,21 @@
         }
       ],
       "a11y": "passed",
-      "visualRegression": "capture-only-no-approved-baseline",
-      "pixelSha256": "a0fcf061829ce9af08df6d1e6f8cc482581859a54344226895392575dec3479c",
+      "visualRegression": "decoded-pixels-compared-to-reviewed-technical-baseline",
+      "pixelSha256": "8f334861dc4ede399d92a23334022a6ea620a18dbb21366c1862cfaa2ebbdd6b",
       "imageWidth": 320,
-      "imageHeight": 7074
+      "imageHeight": 7102
     },
     {
       "route": "/products",
-      "revision": "7d25fb274b63f22d57380798edf402eac4e0f9c9",
+      "revision": "99073b5b95439b0aa9ffddcd8f47683b4260e276",
       "viewport": {
         "width": 320,
         "height": 844
       },
       "dpr": 1,
       "sha256": "38a9b6179ebab9e0c7571a7a0a0dc772ef5389b0ec64d7098fbdfcc576f8c40e",
-      "bytes": 140706,
+      "bytes": 141937,
       "mime": "image/png",
       "fonts": [
         {
@@ -61,21 +61,21 @@
         }
       ],
       "a11y": "passed",
-      "visualRegression": "capture-only-no-approved-baseline",
-      "pixelSha256": "e7a78db7bed38acb036278ce9b13a3f9529bdda263f48bd5444513490c5ec719",
+      "visualRegression": "decoded-pixels-compared-to-reviewed-technical-baseline",
+      "pixelSha256": "77af68a98105c411329b2c98d78e93b8340bd8bc5f73c4b8a22ccc782cd89159",
       "imageWidth": 320,
-      "imageHeight": 2972
+      "imageHeight": 3000
     },
     {
       "route": "/studio/templates",
-      "revision": "7d25fb274b63f22d57380798edf402eac4e0f9c9",
+      "revision": "99073b5b95439b0aa9ffddcd8f47683b4260e276",
       "viewport": {
         "width": 320,
         "height": 844
       },
       "dpr": 1,
       "sha256": "4231d3c957b6cd755e5092ddbb9fc0fd724a1108dcc4a1e49fdcda979abc8aac",
-      "bytes": 434275,
+      "bytes": 435551,
       "mime": "image/png",
       "fonts": [
         {
@@ -92,21 +92,21 @@
         }
       ],
       "a11y": "passed",
-      "visualRegression": "capture-only-no-approved-baseline",
-      "pixelSha256": "46ac38838564ae0bf9ea81540630eb01121bfbb23d13cc2dbe1f26b61bcbe0bf",
+      "visualRegression": "decoded-pixels-compared-to-reviewed-technical-baseline",
+      "pixelSha256": "e861b87a98c3a781c537047d2ed4e313ef0cd61022fb5565bad81b72d249cbf9",
       "imageWidth": 320,
-      "imageHeight": 5212
+      "imageHeight": 5240
     },
     {
       "route": "/",
-      "revision": "7d25fb274b63f22d57380798edf402eac4e0f9c9",
+      "revision": "99073b5b95439b0aa9ffddcd8f47683b4260e276",
       "viewport": {
         "width": 1280,
         "height": 720
       },
       "dpr": 1,
       "sha256": "1b4a5f68a1ce685b649ad6dfd46766df13ae2c407517768885bc62f97b3a91d2",
-      "bytes": 965531,
+      "bytes": 967447,
       "mime": "image/png",
       "fonts": [
         {
@@ -123,21 +123,21 @@
         }
       ],
       "a11y": "passed",
-      "visualRegression": "capture-only-no-approved-baseline",
-      "pixelSha256": "9a3a510b508b8691c6f708355d2a433b64cbc7aca5fb00840263a1e31c002b93",
+      "visualRegression": "decoded-pixels-compared-to-reviewed-technical-baseline",
+      "pixelSha256": "c7c26d93cd9cb0eb092968adf480ff560a238ec2ef307869a668f136feb413dc",
       "imageWidth": 1280,
-      "imageHeight": 5659
+      "imageHeight": 5687
     },
     {
       "route": "/products",
-      "revision": "7d25fb274b63f22d57380798edf402eac4e0f9c9",
+      "revision": "99073b5b95439b0aa9ffddcd8f47683b4260e276",
       "viewport": {
         "width": 1280,
         "height": 720
       },
       "dpr": 1,
       "sha256": "8824ced2b517a571ba0dd9a696e9b16ae81bcc8368162da00781ec9ed54f2478",
-      "bytes": 151893,
+      "bytes": 153830,
       "mime": "image/png",
       "fonts": [
         {
@@ -154,21 +154,21 @@
         }
       ],
       "a11y": "passed",
-      "visualRegression": "capture-only-no-approved-baseline",
-      "pixelSha256": "ce7dbfe6c4954a1bab94f3343602d527afecf41e51eb77a2a1e2397356f07508",
+      "visualRegression": "decoded-pixels-compared-to-reviewed-technical-baseline",
+      "pixelSha256": "81ba334a07a1d2103ab7e988362618a6205ee3cffb09ce4880a306767130a531",
       "imageWidth": 1280,
-      "imageHeight": 1710
+      "imageHeight": 1738
     },
     {
       "route": "/studio/templates",
-      "revision": "7d25fb274b63f22d57380798edf402eac4e0f9c9",
+      "revision": "99073b5b95439b0aa9ffddcd8f47683b4260e276",
       "viewport": {
         "width": 1280,
         "height": 720
       },
       "dpr": 1,
       "sha256": "801de369891b4a23d161929d05e3df8e1ca92f3bf93309d2f0b7c2613bf283bc",
-      "bytes": 632224,
+      "bytes": 634270,
       "mime": "image/png",
       "fonts": [
         {
@@ -185,21 +185,21 @@
         }
       ],
       "a11y": "passed",
-      "visualRegression": "capture-only-no-approved-baseline",
-      "pixelSha256": "76ac7c7f97f4a605400706abe447aa3678b33b5af151fd23e6b2650d1e75a0ae",
+      "visualRegression": "decoded-pixels-compared-to-reviewed-technical-baseline",
+      "pixelSha256": "48d66c96e3f0df974397eded95d07f23e204fdc6f5708007a782aacbc0cdbbca",
       "imageWidth": 1280,
-      "imageHeight": 3239
+      "imageHeight": 3267
     },
     {
       "route": "/",
-      "revision": "7d25fb274b63f22d57380798edf402eac4e0f9c9",
+      "revision": "99073b5b95439b0aa9ffddcd8f47683b4260e276",
       "viewport": {
         "width": 390,
         "height": 844
       },
       "dpr": 1,
       "sha256": "9fe2dada10bbbaeaf458c2270cf2834c3995e7432e4f29c45e274a944eeffa94",
-      "bytes": 699083,
+      "bytes": 700856,
       "mime": "image/png",
       "fonts": [
         {
@@ -216,21 +216,21 @@
         }
       ],
       "a11y": "passed",
-      "visualRegression": "capture-only-no-approved-baseline",
-      "pixelSha256": "e16c1e7d506a6a7633e6fd269f1a1dfcf06ebee9b68276fd839aa506f5a5cdbc",
+      "visualRegression": "decoded-pixels-compared-to-reviewed-technical-baseline",
+      "pixelSha256": "79c02914fd5cebb59d8306fa75bcfa5e6bcc640c0b20c0ee7833d3019c07ecce",
       "imageWidth": 390,
-      "imageHeight": 6502
+      "imageHeight": 6530
     },
     {
       "route": "/products",
-      "revision": "7d25fb274b63f22d57380798edf402eac4e0f9c9",
+      "revision": "99073b5b95439b0aa9ffddcd8f47683b4260e276",
       "viewport": {
         "width": 390,
         "height": 844
       },
       "dpr": 1,
       "sha256": "300942a99660a1ba453f39512a52dfc8f5382ae880398f9a466a1eb74d147855",
-      "bytes": 141011,
+      "bytes": 142747,
       "mime": "image/png",
       "fonts": [
         {
@@ -247,21 +247,21 @@
         }
       ],
       "a11y": "passed",
-      "visualRegression": "capture-only-no-approved-baseline",
-      "pixelSha256": "544c280dd0bfdc4552c4f41b8d4104444114ed78c5561de060a40f97a80bde83",
+      "visualRegression": "decoded-pixels-compared-to-reviewed-technical-baseline",
+      "pixelSha256": "4b42faeb4bcd5f125fdac6ff67efabb14ce3a692eb217fad8d79133b4db6d0ea",
       "imageWidth": 390,
-      "imageHeight": 2725
+      "imageHeight": 2753
     },
     {
       "route": "/studio/templates",
-      "revision": "7d25fb274b63f22d57380798edf402eac4e0f9c9",
+      "revision": "99073b5b95439b0aa9ffddcd8f47683b4260e276",
       "viewport": {
         "width": 390,
         "height": 844
       },
       "dpr": 1,
       "sha256": "3d942fa0b0330c15760773a3c8999d64be6aadf916ad408dfcbb0e75d18dde17",
-      "bytes": 450593,
+      "bytes": 452307,
       "mime": "image/png",
       "fonts": [
         {
@@ -278,10 +278,10 @@
         }
       ],
       "a11y": "passed",
-      "visualRegression": "capture-only-no-approved-baseline",
-      "pixelSha256": "bef82d5d79ea4e620d9badac6ae60638f00845407bf92b1df2452cbe812186e3",
+      "visualRegression": "decoded-pixels-compared-to-reviewed-technical-baseline",
+      "pixelSha256": "5a04889f3a35d88bd47d21c39b9291b462c7c65f321ee6dbb8d1561370f9d08d",
       "imageWidth": 390,
-      "imageHeight": 4871
+      "imageHeight": 4899
     }
   ]
 }
