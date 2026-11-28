@@ -88,3 +88,7 @@ Run `pnpm package:release` from a clean commit to create a versioned source ZIP,
 The repository is MIT, except `commercial/`, which holds the draft Commercial Kit and its proposed terms (see `commercial/README.md`). `pnpm package:release` never includes `commercial/`; `pnpm package:kit` packages it separately.
 
 MIT. Use it for personal or commercial projects. Attribution is appreciated but not required.
+
+## Release review
+
+See [release evidence and channels](docs/release/README.md), [offline setup guide](docs/release/setup.html), [component contracts](docs/release/COMPONENTS.md), [rights metadata](release/rights.json) and [changelog](CHANGELOG.md). Packaging is a review candidate; publication requires separate approval.
