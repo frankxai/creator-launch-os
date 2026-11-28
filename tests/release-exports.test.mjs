@@ -29,8 +29,10 @@ test('tokens preserve authored CSS values and bind source bytes',()=>{const sour
 
 test('commercial captures reject stale revisions, unsafe names and modified bytes', async()=>{
  const {createHash}=await import('node:crypto');const bytes=Buffer.alloc(24);Buffer.from('89504e470d0a1a0a','hex').copy(bytes);bytes.writeUInt32BE(1280,16);bytes.writeUInt32BE(720,20);
- const record={name:'cover',revision:'revision-a',viewport:{width:1280,height:720},bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex')};
+ const record={name:'cover',revision:'revision-a',sourceBinding:'verified',viewport:{width:1280,height:720},bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex')};
  assert.equal(verifyCapture(record,bytes,'revision-a').filename,'cover.png');
+ assert.throws(()=>verifyCapture({...record,sourceBinding:'unverified'},bytes,'revision-a'),/unverified/);
+ assert.throws(()=>verifyCapture({...record,sourceBinding:undefined},bytes,'revision-a'),/unverified/);
  assert.throws(()=>verifyCapture(record,bytes,'revision-b'),/stale/);
  assert.throws(()=>verifyCapture({...record,name:'..\/private'},bytes,'revision-a'),/identity/);
  const modified=Buffer.from(bytes);modified[9]=1;assert.throws(()=>verifyCapture(record,modified,'revision-a'),/bytes differ/);
