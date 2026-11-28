@@ -4,19 +4,36 @@ import { createHash } from 'node:crypto';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const root=resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const scalar=(listing,key)=>{const match=listing.match(new RegExp('^'+key+':\\s*(.+)$','m'));return match?match[1].trim().replace(/^"(.*)"$/,'$1').replace(/^'(.*)'$/,'$1'):undefined;};
+// Reads one canonical scalar. Deliberately strict: this exporter does not implement YAML, so
+// anything it cannot read exactly is rejected rather than approximated. A folded block scalar
+// (`>-`) would otherwise export the literal indicator as the promise, and a `\s*`-based pattern
+// would let an empty value swallow the next key and defeat the missing-field guard.
+const yamlString=(listing,key)=>{
+ const match=listing.match(new RegExp('^'+key+':[ \\t]*(.*)$','m'));
+ if(!match) throw Error(`Canonical listing is missing ${key}`);
+ let raw=match[1].trim();
+ if(!raw) throw Error(`Canonical listing has an empty ${key}`);
+ if(/^[>|]/.test(raw)) throw Error(`Canonical listing ${key} uses a YAML block scalar; write it as a single-line value`);
+ if(/^[[{]/.test(raw)) throw Error(`Canonical listing ${key} must be a string, not a collection`);
+ if(/^["']/.test(raw)){
+  const quote=raw[0];
+  if(raw.length<2 || !raw.endsWith(quote)) throw Error(`Canonical listing ${key} has an unterminated quote`);
+  const inner=raw.slice(1,-1);
+  if(!inner.trim()) throw Error(`Canonical listing has an empty ${key}`);
+  return inner;
+ }
+ raw=raw.replace(/[ \t]+#.*$/,'').trim();
+ if(!raw) throw Error(`Canonical listing has an empty ${key}`);
+ return raw;
+};
 // Every channel packet must carry the canonical offer, not a separately authored copy of it.
-// A missing field is an error rather than a fallback: defaulting would let a packet ship a
-// price state or a promise that no human wrote.
+// A missing or unreadable field is an error rather than a fallback: defaulting would let a packet
+// ship a price state or a promise that no human wrote.
 export function canonicalOffer(listing) {
- const shortDescription=scalar(listing,'short_description');
- const priceState=scalar(listing,'price_state');
- if(!shortDescription) throw Error('Canonical listing is missing short_description');
- if(!priceState) throw Error('Canonical listing is missing price_state');
- return {shortDescription,priceState};
+ return {shortDescription:yamlString(listing,'short_description'),priceState:yamlString(listing,'price_state')};
 }
 export function listingPacket({pkg,template,listing}) {
- const title=scalar(listing,'title');
+ const title=yamlString(listing,'title');
  if(title!==template.name || pkg.name!==template.id || pkg.version!==template.version || pkg.license!=='MIT' || template.license!=='MIT') throw Error('Canonical identity/version/license drift');
  const offer=canonicalOffer(listing);
  return {schemaVersion:'1.0.0',title,version:pkg.version,license:pkg.license,repository:template.sourceRepository,listingSha256:createHash('sha256').update(listing).digest('hex'),state:'REVIEW_ONLY_NOT_SUBMITTED',pricing:offer.priceState,description:offer.shortDescription,submission:'approval_required'};
