@@ -8,6 +8,13 @@ const require=createRequire(import.meta.url);const sharp=createRequire(require.r
 const golden=JSON.parse(await readFile('release/visual-baseline.json','utf8'));
 const config=JSON.parse(await readFile('release/pipeline.json','utf8'));
 const revision=execFileSync('git',['rev-parse','HEAD']).toString().trim();
+// HEAD names the rendered source only when the tracked tree is clean. An uncommitted edit renders
+// code HEAD does not describe, so the receipt records that instead of asserting a binding it cannot
+// support: reverting the edit later would otherwise leave screenshots that appear to match a HEAD
+// they were never taken from. Ignored files do not appear here, so build output cannot trip it.
+const dirtyStatus=execFileSync('git',['status','--porcelain']).toString().trim();
+const sourceBinding=dirtyStatus?'unverified':'verified';
+const dirtyFiles=dirtyStatus?dirtyStatus.split('\n').slice(0,20):[];
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
 async function settle(page) {
  await page.evaluate(async()=>{await document.fonts.ready;});
@@ -31,7 +38,7 @@ for(const width of [1280,390,320]) test(`release routes reflow and expose access
   expect({width:decoded.info.width,height:decoded.info.height,pixels:digest(decoded.data)},'Rendered pixels changed; inspect the attached image before revising the reference').toEqual({width:baseline.imageWidth,height:baseline.imageHeight,pixels:baseline.pixelSha256});
   if(process.env.VISUAL_REGRESSION==='1') await expect(page).toHaveScreenshot(`${basename}-${width}.png`,{fullPage:true,animations:'disabled',maxDiffPixelRatio:.001});
   const fonts=await page.locator('body,h1').evaluateAll(nodes=>nodes.map(n=>({tag:n.tagName,fontFamily:getComputedStyle(n).fontFamily,fontSize:getComputedStyle(n).fontSize,fontWeight:getComputedStyle(n).fontWeight})));
-  receipt.push({route,revision,viewport:{width,height:width===1280?720:844},dpr:1,sha256:digest(bytes),bytes:bytes.length,mime:'image/png',fonts,a11y:'passed',visualRegression:'decoded-pixels-compared-to-reviewed-technical-baseline'});
+  receipt.push({route,revision,sourceBinding,...(dirtyFiles.length?{dirtyFiles}:{}),viewport:{width,height:width===1280?720:844},dpr:1,sha256:digest(bytes),bytes:bytes.length,mime:'image/png',fonts,a11y:'passed',visualRegression:'decoded-pixels-compared-to-reviewed-technical-baseline'});
  }
  expect(errors).toEqual([]);await writeFile(info.outputPath('receipt.json'),JSON.stringify(receipt,null,2));
 });
@@ -40,7 +47,7 @@ test('commercial cover and thumbnail candidates retain actual sample UI',async({
  for(const [name,width,height] of [['cover',1280,720],['thumbnail',600,600],['mobile',390,844]]){
   await page.setViewportSize({width,height});await page.goto('/',{waitUntil:'networkidle'});await settle(page);
   const bytes=await page.screenshot({path:info.outputPath(`${name}.png`),animations:'disabled',caret:'hide'});
-  receipts.push({name,revision,route:'/',viewport:{width,height},dpr:1,sha256:digest(bytes),bytes:bytes.length,mime:'image/png',approval:'pending',rights:'release/rights.json'});
+  receipts.push({name,revision,sourceBinding,...(dirtyFiles.length?{dirtyFiles}:{}),route:'/',viewport:{width,height},dpr:1,sha256:digest(bytes),bytes:bytes.length,mime:'image/png',approval:'pending',rights:'release/rights.json'});
  }
  await writeFile(info.outputPath('commercial-receipt.json'),JSON.stringify(receipts,null,2));
 });

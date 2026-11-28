@@ -40,6 +40,9 @@ export function listingPacket({pkg,template,listing}) {
 }
 export function verifyCapture(record,bytes,revision) {
  if(!['cover','thumbnail','mobile'].includes(record.name) || record.revision!==revision) throw Error('Untrusted capture identity or stale source revision');
+ // A capture rendered from a dirty tree does not depict the revision it claims. Refuse the binding
+ // rather than letting a later revert make the screenshot look like it matches HEAD.
+ if(record.sourceBinding!=='verified') throw Error('Capture source binding is unverified: the working tree was dirty when it was rendered');
  if(bytes.length<24 || bytes.subarray(0,8).toString('hex')!=='89504e470d0a1a0a' || bytes.readUInt32BE(16)!==record.viewport.width || bytes.readUInt32BE(20)!==record.viewport.height) throw Error('Capture PNG dimensions do not match its receipt');
  if(bytes.length!==record.bytes || createHash('sha256').update(bytes).digest('hex')!==record.sha256) throw Error('Capture bytes differ from source receipt');
  return {name:record.name,filename:record.name+'.png',revision,viewport:record.viewport,sha256:record.sha256,bytes:record.bytes,approval:'pending'};
