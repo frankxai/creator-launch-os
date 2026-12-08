@@ -1,4 +1,6 @@
 import assert from "node:assert/strict"
+import { execFileSync } from "node:child_process"
+import { createHash } from "node:crypto"
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
@@ -85,4 +87,36 @@ test("verify-delivery matches the bundled delivery-proof example receipt and rej
   )
   assert.equal(fail.ok, false)
   assert.equal(fail.matches, false)
+})
+
+test("verify-delivery CLI accepts positional archive arguments without --member", (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "clo-cli-delivery-"))
+  t.after(() => rmSync(dir, { recursive: true, force: true }))
+  const bytes = Buffer.from("synthetic-commercial-kit-archive-bytes")
+  const sha = createHash("sha256").update(bytes).digest("hex")
+  const rev = "a".repeat(40)
+  const zipPath = join(dir, `creator-launch-os-commercial-kit-1.1.0-${rev.slice(0, 12)}.zip`)
+  const receiptPath = join(dir, "receipt.json")
+  writeFileSync(zipPath, bytes)
+  writeFileSync(
+    receiptPath,
+    JSON.stringify({
+      schema_version: "1.0.0",
+      sku_id: "sku_creator_launch_os_v1",
+      version: "1.1.0",
+      source: { revision: rev },
+      artifact: {
+        filename: `creator-launch-os-commercial-kit-1.1.0-${rev.slice(0, 12)}.zip`,
+        bytes: bytes.length,
+        sha256: sha,
+      },
+      files: [],
+    }),
+  )
+  const stdout = execFileSync("node", ["scripts/launch-agent.mjs", "verify-delivery", receiptPath, zipPath], {
+    encoding: "utf8",
+  })
+  const parsed = JSON.parse(stdout)
+  assert.equal(parsed.ok, true)
+  assert.equal(parsed.actual_sha256, sha)
 })

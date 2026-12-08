@@ -112,7 +112,7 @@ pnpm install --frozen-lockfile
 pnpm verify`}
             </pre>
             <p className="mt-4 font-mono text-xs text-muted">
-              Baseline measured 2026-12-08: pnpm install 25.5s · pnpm verify (115 tests + build).
+              Baseline measured 2026-12-08: pnpm install 25.5s · pnpm verify (116 tests + build).
             </p>
           </div>
 

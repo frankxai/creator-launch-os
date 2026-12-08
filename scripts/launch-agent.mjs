@@ -212,7 +212,8 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     if (command === "verify-delivery") {
       const memberIdx = rest.indexOf("--member")
       const member = memberIdx !== -1 ? rest[memberIdx + 1] : null
-      const positional = rest.filter((_, idx) => idx !== memberIdx && idx !== memberIdx + 1)
+      const positional =
+        memberIdx === -1 ? rest : rest.filter((_, idx) => idx !== memberIdx && idx !== memberIdx + 1)
       if (positional.length < 2) {
         throw new Error("Usage: node scripts/launch-agent.mjs verify-delivery <receipt.json> <artifact> [--member <path>]")
       }
