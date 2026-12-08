@@ -435,7 +435,19 @@ test("CMO facts sheet (docs/release/FACTS.md) stays in sync with live counts and
   assert.ok(cmo.includes("`131 pass, 0 fail`"))
   assert.ok(cmo.includes("`32 pass, 0 fail`"))
   assert.ok(cmo.includes("`11 pass, 0 fail`"))
-  assert.ok(cmo.includes("https://github.com/frankxai/starlight-estate/pull/70"))
+  const prLinks = [...cmo.matchAll(/https:\/\/github\.com\/[^\s)\]`]+/g)].map((m) =>
+    m[0].replace(/[.,;:]+$/, ""),
+  )
+  const linksPr70 = prLinks.some((href) => {
+    let u
+    try {
+      u = new URL(href)
+    } catch {
+      return false
+    }
+    return u.hostname === "github.com" && u.pathname === "/frankxai/starlight-estate/pull/70"
+  })
+  assert.ok(linksPr70, "FACTS.md must link the starlight-estate#70 release-gate PR")
   for (const name of ["types.ts", "questions.ts", "store.ts", "handler.ts", "WaitlistForm.tsx"]) {
     const sha = createHash("sha256").update(readBytes(`lib/demand-capture/${name}`)).digest("hex")
     assert.ok(cmo.includes(sha), `FACTS.md must record current SHA-256 for lib/demand-capture/${name}: ${sha}`)
