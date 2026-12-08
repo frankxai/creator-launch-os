@@ -22,12 +22,14 @@
   },
   "routes": [
     "/",
+    "/proof",
     "/products",
     "/products/[slug]",
     "/checkout/[slug]",
     "/studio",
     "/kit",
     "/api/health",
+    "/api/waitlist",
     "/api/commerce/webhook",
     "/api/commerce/delivery"
   ],

@@ -1,0 +1,4 @@
+SKU ID,Product Name,Brand,Price State,Amount,Currency,License,Refund Window Days,Activation Event,Gate Status,Owner Decision Needed
+sku_creator_launch_os_v1,Creator Launch OS — Commercial Kit,GenCreator,decision_required,,USD,commercial_terms_draft,14,delivery_opened,Test PASS / Live Blocked,Price lock; one merchant; storage provisioning; refund window (14 vs 30); GSAP Gate 4; Vercel SSO
+sku_creator_launch_os_core,Creator Launch OS — Free Core,GenCreator,free,0,USD,MIT,0,deployed_storefront_with_first_real_product_configured,Passed Locally,Public preview SSO off
+sample_systems_field_guide,The Systems Field Guide (Sample),Sample,sample,29,USD,MIT sample,14,delivery_opened,Sample Only,Replace with real SKU before launch

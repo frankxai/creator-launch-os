@@ -1,0 +1,2 @@
+Month,SKU ID,Mode,Orders Paid,Orders Refunded,Delivery Opened Count,Gross Minor Units,Refunded Minor Units,Net Minor Units,Currency,Merchant Payout Match,Notes
+2026-12,sku_creator_launch_os_v1,test,1,1,1,100,100,0,USD,Yes (Synthetic Rehearsal),Local HMAC rehearsal fixture — never mixed into live totals
