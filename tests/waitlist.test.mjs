@@ -261,6 +261,23 @@ test("Supabase adapter maps REST upsert and count headers", async () => {
   assert.equal(receipt.adapter, "supabase")
   assert.equal(receipt.position, 12)
 
+  // Verify upsert does not hit HEAD when PostgreSQL returns position directly.
+  const noHeadSupa = storeMod.createSupabaseWaitlistStore("https://db.example.invalid", "service-role-secret-1234", async (_url, init) => {
+    if (init.method === "HEAD") throw new Error("unexpected HEAD request")
+    return new Response(JSON.stringify([{ position: 5 }]), { status: 201 })
+  })
+  const directReceipt = await storeMod.submitWaitlistSignal(
+    {
+      email: "direct@example.invalid",
+      priceBand: "25-99",
+      role: "indie-ai-builder",
+      reason: "Skip redundant HEAD count",
+      consent: true,
+    },
+    { runtime, store: noHeadSupa },
+  )
+  assert.equal(directReceipt.position, 5)
+
   const state = await storeMod.readWaitlistPublicState(runtime, supaStore)
   assert.equal(state.publicCount, 12)
 
@@ -278,6 +295,24 @@ test("Supabase adapter maps REST upsert and count headers", async () => {
           consent: true,
         },
         { runtime, store: timedOutSupa },
+      ),
+    (err) => err.code === "storage_unavailable",
+  )
+
+  const badJsonKv = storeMod.createUpstashWaitlistStore("https://kv.example.invalid", "secret-token-1234", async () =>
+    new Response("<html>502 Bad Gateway</html>", { status: 200 }),
+  )
+  await assert.rejects(
+    () =>
+      storeMod.submitWaitlistSignal(
+        {
+          email: "kv-html@example.invalid",
+          priceBand: "25-99",
+          role: "creator-author",
+          reason: "Non-JSON proxy probe",
+          consent: true,
+        },
+        { runtime: { ...runtime, adapter: "upstash-kv" }, store: badJsonKv },
       ),
     (err) => err.code === "storage_unavailable",
   )

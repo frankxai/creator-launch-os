@@ -2,7 +2,7 @@
 
 [![Template CI](https://github.com/frankxai/creator-launch-os/actions/workflows/ci.yml/badge.svg)](https://github.com/frankxai/creator-launch-os/actions/workflows/ci.yml)
 
-A self-hosted Next.js 16 storefront and launch kit for independent technical creators and AI builders who want tested checkout-to-delivery-to-refund plumbing without wasting a weekend on payment glue. Built with Next.js 16, TypeScript, Tailwind CSS 4, GenCreator Territory B typography (`#fbf9f5`, `#221f1b`, `#c8322a`), and GSAP isolated inside the MIT core.
+A self-hosted Next.js 16 storefront and launch kit for independent technical creators and AI builders who want tested checkout-to-delivery-to-refund plumbing without wasting a weekend on payment glue. Built with Next.js 16, TypeScript, Tailwind CSS 4, GenCreator editorial light-paper typography (`#fbf9f5`, `#221f1b`, `#c8322a`), and GSAP isolated inside the MIT core.
 
 ## End-to-end customer path
 
@@ -23,7 +23,7 @@ No environment variables are required. Without checkout or waitlist storage cred
 
 | Route | Purpose |
 | --- | --- |
-| `/` | GenCreator Territory B storefront discovery and real kit specimen overview |
+| `/` | Editorial storefront discovery and real kit specimen overview |
 | `/proof` | 10-minute free proof, 60-minute rehearsal walkthrough, agent presets, and ShipFast comparison |
 | `/kit` | Free MIT core vs Commercial Kit, full disk inventory, and 4-field `priceBand` waitlist |
 | `/products` | Searchable sample release catalog |

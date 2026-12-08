@@ -149,7 +149,8 @@ export function verifyDeliveryFile(receiptPath, artifactPath, member = null) {
     data?.name === "creator-launch-os" &&
     data?.source?.repository === "https://github.com/frankxai/creator-launch-os"
   const kit =
-    data?.sku_id === "sku_creator_launch_os_v1" &&
+    typeof data?.sku_id === "string" &&
+    /^sku_[a-z0-9_]+$/.test(data.sku_id) &&
     typeof data?.version === "string" &&
     /^\d+\.\d+\.\d+$/.test(data.version) &&
     typeof revision === "string" &&
@@ -211,6 +212,9 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     }
     if (command === "verify-delivery") {
       const memberIdx = rest.indexOf("--member")
+      if (memberIdx !== -1 && (!rest[memberIdx + 1] || rest[memberIdx + 1].startsWith("--"))) {
+        throw new Error("Usage: node scripts/launch-agent.mjs verify-delivery <receipt.json> <artifact> [--member <path>]")
+      }
       const member = memberIdx !== -1 ? rest[memberIdx + 1] : null
       const positional =
         memberIdx === -1 ? rest : rest.filter((_, idx) => idx !== memberIdx && idx !== memberIdx + 1)

@@ -49,6 +49,12 @@
       "description": "Pre-fix Territory B pass audited by independent critic subagent",
       "verdict": "REVISE (16/20)",
       "reason": "Provenance SHA typo, spot-red overuse, missing try/catch on waitlist fetch, leaked internal labels, and un-updated legacy atelier CSS / SVG icon."
+    },
+    {
+      "id": "critic-pass-2-4937424",
+      "description": "Independent audit of commit 49374240ec77f2cf060af736ed308f7909ed134b",
+      "verdict": "REVISE (17/20)",
+      "reason": "768px /kit table Role column clipping, 390px /proof pre-block clipping, Gate/Territory leaks in workbook/CSV/SVG/README, uppercase delivery-proof edition.css, incomplete Axe route coverage, and stale docs/release/evidence/ WebPs."
     }
   ],
   "artifacts": [

@@ -119,4 +119,31 @@ test("verify-delivery CLI accepts positional archive arguments without --member"
   const parsed = JSON.parse(stdout)
   assert.equal(parsed.ok, true)
   assert.equal(parsed.actual_sha256, sha)
+
+  // Verify custom buyer SKU in offer.facts.json passes verify-delivery when matching kit archive pattern.
+  const customReceiptPath = join(dir, "custom-receipt.json")
+  writeFileSync(
+    customReceiptPath,
+    JSON.stringify({
+      schema_version: "1.0.0",
+      sku_id: "sku_custom_pack_v1",
+      version: "1.1.0",
+      source: { revision: rev },
+      artifact: {
+        filename: `creator-launch-os-commercial-kit-1.1.0-${rev.slice(0, 12)}.zip`,
+        bytes: bytes.length,
+        sha256: sha,
+      },
+      files: [],
+    }),
+  )
+  assert.equal(verifyDeliveryFile(customReceiptPath, zipPath).ok, true)
+
+  // Missing --member argument must fail cleanly with exit 1 instead of silently ignoring --member.
+  assert.throws(() =>
+    execFileSync("node", ["scripts/launch-agent.mjs", "verify-delivery", receiptPath, zipPath, "--member"], {
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "pipe"],
+    }),
+  )
 })

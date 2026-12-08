@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" fill="none">
-  <title>Creator Launch OS — Commercial Kit Cover Frame (GenCreator Edition)</title>
+  <title>Creator Launch OS — Commercial Kit cover frame</title>
   <g id="background-paper">
     <rect width="1280" height="720" fill="#fbf9f5" />
     <rect x="48" y="48" width="1184" height="624" stroke="#d5cfc2" stroke-width="1" />
@@ -31,7 +31,7 @@
     <text x="360" y="538" fill="#575148" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">activation: delivery_opened</text>
     <text x="360" y="572" fill="#221f1b" font-family="'Instrument Sans', Arial, sans-serif" font-size="16" font-weight="600">rehearsal &lt; 60 seconds</text>
     <line x1="82" y1="600" x2="640" y2="600" stroke="#d5cfc2" stroke-width="1" />
-    <text x="82" y="636" fill="#575148" font-family="'Instrument Sans', Arial, sans-serif" font-size="14">GenCreator edition · Paper #fbf9f5 · Ink #221f1b · Signal #c8322a</text>
+    <text x="82" y="636" fill="#575148" font-family="'Instrument Sans', Arial, sans-serif" font-size="14">Open-source Next.js storefront &amp; verified fulfillment kit</text>
   </g>
   <g id="specimen-sheets">
     <rect x="720" y="88" width="472" height="544" fill="#221f1b" />

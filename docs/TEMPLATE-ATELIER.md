@@ -28,7 +28,7 @@ All names and editorial content are illustrative. None are registered brand iden
 
 One signature idea: an editorial specimen desk with a working miniature product, not a screenshot of fictional analytics. Tier C is correct: exact interactive UI is the artifact. No generated imagery or uploaded commercial masters are required.
 
-Preserve the repository's Geist / Newsreader / Geist Mono typography. The curated matrix's expressive-developer and luxury-editorial categories inform a deliberate sans-versus-serif contrast; this is an existing-template exception, not adoption of the deprecated FrankX identity pack. No additional global fonts or global palette changes. Six locally scoped materials: plum/citron record sleeve, ivory/vermillion research sheet, cobalt technical workspace, warm editorial paper, forest reading room, and coral challenge calendar. Fine grain is subordinate to readable solid surfaces. No all-caps UI, fake customer logos, revenue counters, artificial scarcity, or decorative orbit scenes.
+Preserve the repository's Instrument Sans / Instrument Serif / IBM Plex Mono typography. The curated matrix's expressive-developer and luxury-editorial categories inform a deliberate sans-versus-serif contrast. No additional global fonts or global palette changes. Six locally scoped materials: plum/citron record sleeve, ivory/vermillion research sheet, cobalt technical workspace, warm editorial paper, forest reading room, and coral challenge calendar. Fine grain is subordinate to readable solid surfaces. No all-caps UI, fake customer logos, revenue counters, artificial scarcity, or decorative orbit scenes.
 
 ## Scene brief
 

@@ -198,24 +198,24 @@ export default async function KitPage() {
             aria-label="Packaged Commercial Kit files table"
             className="mt-4 overflow-x-auto border border-line bg-paper md:mt-8"
           >
-            <table className="w-full min-w-[640px] border-collapse text-left text-sm">
+            <table className="w-full min-w-[640px] border-collapse text-left text-sm md:min-w-0">
               <thead>
                 <tr className="border-b border-ink bg-paper-laid">
-                  <th className="p-3.5 font-medium text-ink">Group</th>
-                  <th className="p-3.5 font-medium text-ink">Repository path</th>
-                  <th className="p-3.5 font-medium text-ink">Format</th>
-                  <th className="p-3.5 font-medium text-ink">Size</th>
-                  <th className="p-3.5 font-medium text-ink">Role</th>
+                  <th className="p-3 font-medium text-ink">Group</th>
+                  <th className="p-3 font-medium text-ink">Repository path</th>
+                  <th className="p-3 font-medium text-ink">Format</th>
+                  <th className="p-3 font-medium text-ink">Size</th>
+                  <th className="p-3 font-medium text-ink">Role</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-line">
                 {specimens.map((item) => (
                   <tr key={item.path} className="align-top">
-                    <td className="p-3.5 font-mono text-xs font-medium text-ink whitespace-nowrap">{item.group}</td>
-                    <td className="p-3.5 font-mono text-xs text-ink">{item.path}</td>
-                    <td className="p-3.5 text-muted whitespace-nowrap">{item.format}</td>
-                    <td className="p-3.5 font-mono text-xs text-muted whitespace-nowrap">{formatBytes(item.bytes)}</td>
-                    <td className="p-3.5 text-ink/85">{item.purpose}</td>
+                    <td className="p-3 font-mono text-xs font-medium text-ink md:whitespace-nowrap">{item.group}</td>
+                    <td className="max-w-[240px] p-3 [overflow-wrap:anywhere] font-mono text-xs text-ink">{item.path}</td>
+                    <td className="p-3 text-muted">{item.format}</td>
+                    <td className="p-3 font-mono text-xs text-muted whitespace-nowrap">{formatBytes(item.bytes)}</td>
+                    <td className="p-3 text-ink/85">{item.purpose}</td>
                   </tr>
                 ))}
               </tbody>

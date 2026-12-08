@@ -2,19 +2,19 @@
   "schemaVersion": "1.0.0",
   "purpose": "Technical regression reference for GenCreator Territory B redesign; publication approval remains separate",
   "priorRejectedBaseline": "commit 99073b5b95439b0aa9ffddcd8f47683b4260e276 (legacy #f2efe6/Geist/coral-acid theme)",
-  "review": "Real rendered Territory B screenshots inspected at 320, 390, 1280, and 1440px after critic Pass #1 fixes; zero horizontal overflow, zero Axe violations",
+  "review": "Real rendered Territory B screenshots inspected at 320, 390, 768, 1280, and 1440px after Critic Pass #2 fixes; zero horizontal overflow, zero Axe WCAG violations",
   "records": [
     {
       "route": "/",
       "viewport": { "width": 320, "height": 844 },
       "dpr": 1,
-      "bytes": 766466,
+      "bytes": 769733,
       "mime": "image/png",
       "a11y": "passed",
       "visualRegression": "decoded-pixels-compared-to-reviewed-technical-baseline",
-      "pixelSha256": "650798e4aa4c8f6f1da1bd367a900121ff00992b34e5555a4a0a2c54b166f65c",
+      "pixelSha256": "d426bd5a662cc3d975070948d20709aaad6f09c49008e04c402aef61191780ee",
       "imageWidth": 320,
-      "imageHeight": 10198
+      "imageHeight": 10238
     },
     {
       "route": "/products",
@@ -44,11 +44,11 @@
       "route": "/",
       "viewport": { "width": 1280, "height": 720 },
       "dpr": 1,
-      "bytes": 1095535,
+      "bytes": 1098689,
       "mime": "image/png",
       "a11y": "passed",
       "visualRegression": "decoded-pixels-compared-to-reviewed-technical-baseline",
-      "pixelSha256": "30716806628fc26666ad5d02c80105808f6a83a87925ee76bd50bb6bead612cf",
+      "pixelSha256": "9d61374ddc9c1bc86ed52d9b66bfd2a8b0dd3be9670f0250a5f7005b0909fbc6",
       "imageWidth": 1280,
       "imageHeight": 6102
     },
@@ -80,11 +80,11 @@
       "route": "/",
       "viewport": { "width": 390, "height": 844 },
       "dpr": 1,
-      "bytes": 804714,
+      "bytes": 807025,
       "mime": "image/png",
       "a11y": "passed",
       "visualRegression": "decoded-pixels-compared-to-reviewed-technical-baseline",
-      "pixelSha256": "20b46b77b14ef82b4633f11532c5664f0e530d83409b0d7f7a27c609b181c66d",
+      "pixelSha256": "f04e774d9daf5f3e6ab1afb852310e650074c7c27ca1ac1b0d69b91e399a2c99",
       "imageWidth": 390,
       "imageHeight": 9314
     },

@@ -143,6 +143,7 @@ test("the public UI keeps interface copy in sentence case", () => {
     "components/product-explorer.tsx",
     "components/kit-waitlist-form.tsx",
     "components/site-header.tsx",
+    "public/delivery-proof/edition.css",
   ]
   const source = files.map(read).join("\n")
 
@@ -187,6 +188,7 @@ test("GenCreator Territory B tokens and readable contrast invariants hold", () =
     "components/kit-waitlist-form.tsx",
     "components/site-footer.tsx",
     "components/site-header.tsx",
+    "public/delivery-proof/edition.css",
   ]
 
   assert.doesNotMatch(

@@ -238,7 +238,12 @@ export function createUpstashWaitlistStore(
     if (!res.ok) {
       throw new WaitlistStorageError("storage_unavailable", `KV request failed (${res.status})`)
     }
-    const body = (await res.json()) as { result?: unknown; error?: string }
+    let body: { result?: unknown; error?: string }
+    try {
+      body = (await res.json()) as { result?: unknown; error?: string }
+    } catch {
+      throw new WaitlistStorageError("storage_unavailable", "KV returned an invalid JSON response")
+    }
     if (body.error) {
       throw new WaitlistStorageError("storage_unavailable", "KV returned a storage error")
     }
@@ -330,8 +335,11 @@ export function createSupabaseWaitlistStore(
         throw new WaitlistStorageError("storage_unavailable", `Supabase write failed (${upsertRes.status})`)
       }
       const rows = (await upsertRes.json().catch(() => [])) as Array<{ position?: number }>
-      const count = await this.getCount(signal.skuId)
-      const position = typeof rows[0]?.position === "number" ? rows[0].position : Math.max(1, count)
+      const rowPos = rows[0]?.position
+      const position =
+        typeof rowPos === "number" && Number.isFinite(rowPos)
+          ? rowPos
+          : Math.max(1, await this.getCount(signal.skuId))
       return { position }
     },
   }

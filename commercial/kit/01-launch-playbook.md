@@ -120,7 +120,7 @@ Give both human buyers and coding agents a deterministic way to verify what arri
 
 ## Day 7 — Run one real-card order, refund it, and open checkout
 
-Only one real end-to-end test order clears Gate 5 and Gate 6.
+Only one complete real-card order and refund proves readiness before opening checkout.
 
 1. Wire your chosen merchant adapter in `lib/commerce/config.ts` using its current official webhook signature specification, backed by a durable database (`CommerceStore`) instead of `createMemoryStore()`.
 2. Deploy to a staging or preview URL with `COMMERCE_MODE=live`, `price.state: "locked"`, and your hosted `NEXT_PUBLIC_KIT_CHECKOUT_URL`.

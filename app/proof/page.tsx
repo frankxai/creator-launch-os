@@ -104,7 +104,7 @@ export default function ProofPage() {
             <pre
               tabIndex={0}
               aria-label="Step 1 clone and verify commands"
-              className="mt-5 overflow-x-auto border border-line bg-ink p-4 font-mono text-xs leading-6 text-paper"
+              className="mt-5 overflow-x-auto whitespace-pre-wrap [overflow-wrap:anywhere] border border-line bg-ink p-4 font-mono text-xs leading-6 text-paper"
             >
 {`git clone https://github.com/frankxai/creator-launch-os
 cd creator-launch-os
@@ -128,9 +128,10 @@ pnpm verify`}
             <pre
               tabIndex={0}
               aria-label="Step 2 commerce rehearsal commands"
-              className="mt-5 overflow-x-auto whitespace-pre-wrap break-words border border-line bg-ink p-4 font-mono text-xs leading-6 text-paper"
+              className="mt-5 overflow-x-auto whitespace-pre-wrap [overflow-wrap:anywhere] border border-line bg-ink p-4 font-mono text-xs leading-6 text-paper"
             >
-{`node scripts/launch-agent.mjs verify-offer offer.facts.json
+{`node scripts/launch-agent.mjs \\
+  verify-offer offer.facts.json
 pnpm package:kit
 COMMERCE_MODE=test COMMERCE_MERCHANT=fixture \\
 COMMERCE_WEBHOOK_SECRET=<32+ chars> \\
@@ -215,7 +216,7 @@ pnpm commerce:rehearse http://127.0.0.1:3000`}
             <pre
               tabIndex={0}
               aria-label="Sample rehearsal receipt JSON"
-              className="mt-4 overflow-x-auto font-mono text-xs leading-6 text-paper/95"
+              className="mt-4 overflow-x-auto whitespace-pre-wrap [overflow-wrap:anywhere] font-mono text-xs leading-6 text-paper/95"
             >
               {sampleRehearsalReceipt}
             </pre>

@@ -191,7 +191,7 @@ export default function HomePage() {
               <div className="min-w-0">
                 <p className="eyebrow text-muted">Actual kit inventory</p>
                 <h2 className="text-balance mt-4 font-serif text-4xl font-normal tracking-[-0.015em] text-ink sm:text-5xl">
-                  Real files on disk, not mockups of future PDFs.
+                  Every playbook, schema, and Notion template on disk.
                 </h2>
                 <p className="mt-4 max-w-lg text-base leading-7 text-ink/80">
                   Every item inside <code className="bg-paper-laid px-1.5 py-0.5 font-mono text-xs">commercial/kit/</code> is manifest-tracked and checksummed by <code className="bg-paper-laid px-1.5 py-0.5 font-mono text-xs">pnpm package:kit</code>—including the 7-Day Launch Playbook PDF and Notion-importable Markdown/CSV desk.

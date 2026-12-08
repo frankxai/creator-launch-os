@@ -1,19 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" fill="none">
-  <title>Creator Launch OS — End-to-End Customer and Fulfillment Architecture</title>
+  <title>Creator Launch OS — Customer and fulfillment architecture</title>
   <g id="canvas">
     <rect width="1200" height="800" fill="#fbf9f5" />
     <rect x="40" y="40" width="1120" height="720" stroke="#d5cfc2" stroke-width="1" />
   </g>
   <g id="header">
     <circle cx="76" cy="86" r="5" fill="#c8322a" />
-    <text x="94" y="91" fill="#221f1b" font-family="'Instrument Sans', Arial, sans-serif" font-size="15" font-weight="600">Creator Launch OS — Customer &amp; Fulfillment Path</text>
+    <text x="94" y="91" fill="#221f1b" font-family="'Instrument Sans', Arial, sans-serif" font-size="15" font-weight="600">Creator Launch OS — Customer &amp; fulfillment path</text>
     <text x="1124" y="91" text-anchor="end" fill="#575148" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">sku_creator_launch_os_v1</text>
     <line x1="72" y1="114" x2="1128" y2="114" stroke="#221f1b" stroke-width="1.5" />
   </g>
   <g id="stage-01-discover">
     <rect x="72" y="154" width="320" height="236" fill="#f4f0e7" stroke="#221f1b" stroke-width="1" />
-    <text x="96" y="190" fill="#575148" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">01 · Discover &amp; Free Proof</text>
-    <text x="96" y="228" fill="#221f1b" font-family="'Instrument Serif', Georgia, serif" font-size="30">MIT Core (&lt; 10 min)</text>
+    <text x="96" y="190" fill="#575148" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">01 · Discover &amp; free proof</text>
+    <text x="96" y="228" fill="#221f1b" font-family="'Instrument Serif', Georgia, serif" font-size="30">MIT core (&lt; 10 min)</text>
     <text x="96" y="264" fill="#575148" font-family="'Instrument Sans', Arial, sans-serif" font-size="15">Clone, pnpm install, pnpm verify</text>
     <text x="96" y="290" fill="#575148" font-family="'Instrument Sans', Arial, sans-serif" font-size="15">Zero env vars required.</text>
     <text x="96" y="330" fill="#221f1b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">delivery-proof.pdf</text>
@@ -25,8 +25,8 @@
   </g>
   <g id="stage-02-waitlist">
     <rect x="440" y="154" width="320" height="236" fill="#f4f0e7" stroke="#221f1b" stroke-width="1" />
-    <text x="464" y="190" fill="#575148" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">02 · Demand &amp; Gate</text>
-    <text x="464" y="228" fill="#221f1b" font-family="'Instrument Serif', Georgia, serif" font-size="30">4-Field Waitlist</text>
+    <text x="464" y="190" fill="#575148" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">02 · Demand &amp; waitlist gate</text>
+    <text x="464" y="228" fill="#221f1b" font-family="'Instrument Serif', Georgia, serif" font-size="30">4-field waitlist</text>
     <text x="464" y="264" fill="#575148" font-family="'Instrument Sans', Arial, sans-serif" font-size="15">email · priceBand · role · reason</text>
     <text x="464" y="290" fill="#575148" font-family="'Instrument Sans', Arial, sans-serif" font-size="15">Fail-closed 503 if storage unset.</text>
     <text x="464" y="330" fill="#221f1b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">POST /api/waitlist</text>
@@ -38,7 +38,7 @@
   </g>
   <g id="stage-03-rehearsal">
     <rect x="808" y="154" width="320" height="236" fill="#221f1b" />
-    <text x="832" y="190" fill="#d5cfc2" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">03 · Paid / Rehearsal Loop</text>
+    <text x="832" y="190" fill="#d5cfc2" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">03 · Paid / rehearsal loop</text>
     <text x="832" y="228" fill="#fbf9f5" font-family="'Instrument Serif', Georgia, serif" font-size="30">Delivery &lt; 60 sec</text>
     <text x="832" y="264" fill="#d5cfc2" font-family="'Instrument Sans', Arial, sans-serif" font-size="15">HMAC webhook verifies order.paid</text>
     <text x="832" y="290" fill="#d5cfc2" font-family="'Instrument Sans', Arial, sans-serif" font-size="15">Signed link serves kit ZIP.</text>
@@ -47,7 +47,7 @@
   </g>
   <g id="stage-04-refund-and-first-win">
     <rect x="72" y="446" width="508" height="240" fill="#fbf9f5" stroke="#221f1b" stroke-width="1" />
-    <text x="102" y="486" fill="#575148" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">04 · Refund &amp; Revocation</text>
+    <text x="102" y="486" fill="#575148" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">04 · Refund &amp; revocation</text>
     <text x="102" y="524" fill="#221f1b" font-family="'Instrument Serif', Georgia, serif" font-size="28">Immediate link revocation</text>
     <text x="102" y="562" fill="#575148" font-family="'Instrument Sans', Arial, sans-serif" font-size="15">order.refunded marks entitlement revoked;</text>
     <text x="102" y="586" fill="#575148" font-family="'Instrument Sans', Arial, sans-serif" font-size="15">delivery links immediately return 410 E_REVOKED.</text>
@@ -55,7 +55,7 @@
   </g>
   <g id="stage-05-agent-win">
     <rect x="620" y="446" width="508" height="240" fill="#fbf9f5" stroke="#221f1b" stroke-width="1" />
-    <text x="648" y="486" fill="#575148" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">05 · Buyer First Win (&lt; 60 min)</text>
+    <text x="648" y="486" fill="#575148" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">05 · Buyer first win (&lt; 60 min)</text>
     <text x="648" y="524" fill="#221f1b" font-family="'Instrument Serif', Georgia, serif" font-size="28">Own SKU rehearsal receipt</text>
     <text x="648" y="562" fill="#575148" font-family="'Instrument Sans', Arial, sans-serif" font-size="15">Edit offer.facts.json, run launch-agent presets,</text>
     <text x="648" y="586" fill="#575148" font-family="'Instrument Sans', Arial, sans-serif" font-size="15">package kit, and capture rehearsal receipt.</text>
