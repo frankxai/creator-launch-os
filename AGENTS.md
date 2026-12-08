@@ -16,3 +16,15 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - One canonical listing manifest may produce channel-specific copy; title, promise, version, price state, license and evidence may not drift.
 - Follow docs/media/media-policy.md. Use immutable approved renditions, real screenshots and explicit sample labels.
 - Public listing submission, price changes, spend, production promotion and rights assertions require explicit authorization.
+
+## Agent execution contract
+
+Point any local or cloud coding agent at `public/agent-manifest.json` (`/.well-known/creator-launch-os.json`), `offer.facts.json`, and `docs/AGENT-EXECUTION-CONTRACT.md`.
+
+File-level presets (zero external dependencies):
+- `node scripts/launch-agent.mjs preset-manifest` — discover presets and canonical manifests
+- `node scripts/launch-agent.mjs verify-offer offer.facts.json` — validate SKU, price state, refund rules, and cross-manifest parity
+- `node scripts/launch-agent.mjs verify-telemetry <events.jsonl>` — validate funnel events against `commercial/kit/06-funnel-telemetry.schema.json`
+- `node scripts/launch-agent.mjs verify-delivery <receipt.json> <artifact> [--member <path>]` — verify packaged archive or file SHA-256 against a receipt
+
+For offline Python verification, install `public/delivery-proof/verification-skill.zip` (`verify-creator-delivery`) into `.agents/skills/` or `.claude/skills/`.

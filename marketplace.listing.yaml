@@ -2,7 +2,7 @@ schema_version: "1.0.0"
 listing_id: listing_creator_launch_os_canonical
 product_id: product_creator_launch_os
 sku_id: sku_creator_launch_os_v1
-state: published
+state: draft
 canonical_offer_url: https://creator-launch-os-starlight-intelligence.vercel.app
 title: Creator Launch OS
 version: "1.1.0"
@@ -26,6 +26,6 @@ channels:
 preview_assets: []
 rights_record: docs/release/RIGHTS-AND-PROVENANCE.md
 maintenance:
-  last_checked: "2026-09-03"
-  next_review: "2026-10-03"
+  last_checked: "2026-12-08"
+  next_review: "2027-01-08"
   owner: FrankX

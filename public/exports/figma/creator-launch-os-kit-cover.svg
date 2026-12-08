@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" fill="none">
+  <title>Creator Launch OS — Commercial Kit cover frame</title>
+  <g id="background-paper">
+    <rect width="1280" height="720" fill="#fbf9f5" />
+    <rect x="48" y="48" width="1184" height="624" stroke="#d5cfc2" stroke-width="1" />
+    <line x1="680" y1="48" x2="680" y2="672" stroke="#d5cfc2" stroke-width="1" />
+  </g>
+  <g id="registration-marks">
+    <circle cx="88" cy="92" r="6" fill="#c8322a" />
+    <path d="M40 48H56M48 40V56" stroke="#221f1b" stroke-width="1" />
+    <path d="M1224 48H1240M1232 40V56" stroke="#221f1b" stroke-width="1" />
+    <path d="M40 672H56M48 664V680" stroke="#221f1b" stroke-width="1" />
+    <path d="M1224 672H1240M1232 664V680" stroke="#221f1b" stroke-width="1" />
+  </g>
+  <g id="header-bar">
+    <text x="108" y="97" fill="#221f1b" font-family="'Instrument Sans', Arial, sans-serif" font-size="16" font-weight="600">GenCreator / Creator Launch OS</text>
+    <text x="640" y="97" text-anchor="end" fill="#575148" font-family="'Instrument Sans', Arial, sans-serif" font-size="14">Edition 01 · v1.1.0</text>
+    <line x1="82" y1="124" x2="640" y2="124" stroke="#221f1b" stroke-width="1.5" />
+  </g>
+  <g id="editorial-title">
+    <text x="82" y="182" fill="#575148" font-family="'Instrument Sans', Arial, sans-serif" font-size="14" font-weight="600">MIT free core + Commercial Kit</text>
+    <text x="82" y="256" fill="#221f1b" font-family="'Instrument Serif', Georgia, serif" font-size="68" letter-spacing="-1">Sell one digital</text>
+    <text x="82" y="328" fill="#221f1b" font-family="'Instrument Serif', Georgia, serif" font-size="68" letter-spacing="-1">product cleanly.</text>
+    <text x="82" y="392" fill="#575148" font-family="'Instrument Sans', Arial, sans-serif" font-size="20">Self-hosted Next.js storefront, HMAC webhook</text>
+    <text x="82" y="422" fill="#575148" font-family="'Instrument Sans', Arial, sans-serif" font-size="20">to signed delivery, refund revocation, and proof.</text>
+  </g>
+  <g id="fact-strip">
+    <line x1="82" y1="504" x2="640" y2="504" stroke="#221f1b" stroke-width="1" />
+    <text x="82" y="538" fill="#575148" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">sku_creator_launch_os_v1</text>
+    <text x="82" y="572" fill="#221f1b" font-family="'Instrument Sans', Arial, sans-serif" font-size="16" font-weight="600">pnpm verify · 0 env vars</text>
+    <text x="360" y="538" fill="#575148" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">activation: delivery_opened</text>
+    <text x="360" y="572" fill="#221f1b" font-family="'Instrument Sans', Arial, sans-serif" font-size="16" font-weight="600">rehearsal &lt; 60 seconds</text>
+    <line x1="82" y1="600" x2="640" y2="600" stroke="#d5cfc2" stroke-width="1" />
+    <text x="82" y="636" fill="#575148" font-family="'Instrument Sans', Arial, sans-serif" font-size="14">Open-source Next.js storefront &amp; verified fulfillment kit</text>
+  </g>
+  <g id="specimen-sheets">
+    <rect x="720" y="88" width="472" height="544" fill="#221f1b" />
+    <rect x="748" y="116" width="416" height="488" fill="#fbf9f5" />
+    <text x="780" y="156" fill="#575148" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">commercial/kit/</text>
+    <text x="780" y="192" fill="#221f1b" font-family="'Instrument Serif', Georgia, serif" font-size="32">Kit inventory</text>
+    <line x1="780" y1="214" x2="1132" y2="214" stroke="#221f1b" stroke-width="1" />
+    <text x="780" y="250" fill="#221f1b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">01-launch-playbook.pdf</text>
+    <text x="1132" y="250" text-anchor="end" fill="#575148" font-family="'Instrument Sans', Arial, sans-serif" font-size="13">7-day manual</text>
+    <line x1="780" y1="268" x2="1132" y2="268" stroke="#d5cfc2" stroke-width="1" />
+    <text x="780" y="304" fill="#221f1b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">02-manifest-pack/</text>
+    <text x="1132" y="304" text-anchor="end" fill="#575148" font-family="'Instrument Sans', Arial, sans-serif" font-size="13">3 templates</text>
+    <line x1="780" y1="322" x2="1132" y2="322" stroke="#d5cfc2" stroke-width="1" />
+    <text x="780" y="358" fill="#221f1b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">03-merchant-integration-guide.md</text>
+    <text x="1132" y="358" text-anchor="end" fill="#575148" font-family="'Instrument Sans', Arial, sans-serif" font-size="13">HMAC contract</text>
+    <line x1="780" y1="376" x2="1132" y2="376" stroke="#d5cfc2" stroke-width="1" />
+    <text x="780" y="412" fill="#221f1b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">04-fulfillment-runbook.md</text>
+    <text x="1132" y="412" text-anchor="end" fill="#575148" font-family="'Instrument Sans', Arial, sans-serif" font-size="13">Reconciliation</text>
+    <line x1="780" y1="430" x2="1132" y2="430" stroke="#d5cfc2" stroke-width="1" />
+    <text x="780" y="466" fill="#221f1b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">05-policy-templates/</text>
+    <text x="1132" y="466" text-anchor="end" fill="#575148" font-family="'Instrument Sans', Arial, sans-serif" font-size="13">Refund + support</text>
+    <line x1="780" y1="484" x2="1132" y2="484" stroke="#d5cfc2" stroke-width="1" />
+    <text x="780" y="520" fill="#221f1b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">06-funnel-telemetry.schema.json</text>
+    <text x="1132" y="520" text-anchor="end" fill="#575148" font-family="'Instrument Sans', Arial, sans-serif" font-size="13">Event schema</text>
+    <line x1="780" y1="538" x2="1132" y2="538" stroke="#d5cfc2" stroke-width="1" />
+    <text x="780" y="574" fill="#221f1b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">07-notion-import-desk/</text>
+    <text x="1132" y="574" text-anchor="end" fill="#575148" font-family="'Instrument Sans', Arial, sans-serif" font-size="13">MD + CSV</text>
+  </g>
+</svg>

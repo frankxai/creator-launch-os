@@ -7,6 +7,7 @@
     "commercial/LICENSE-DRAFT.md",
     "commercial/kit/README.md",
     "commercial/kit/01-launch-playbook.md",
+    "commercial/kit/01-launch-playbook.pdf",
     "commercial/kit/02-manifest-pack/offer.facts.template.json",
     "commercial/kit/02-manifest-pack/product.manifest.template.yaml",
     "commercial/kit/02-manifest-pack/marketplace.listing.template.yaml",
@@ -15,6 +16,10 @@
     "commercial/kit/05-policy-templates/refund-policy.template.md",
     "commercial/kit/05-policy-templates/support-policy.template.md",
     "commercial/kit/06-funnel-telemetry.schema.json",
+    "commercial/kit/07-notion-import-desk/README-NOTION-IMPORT.md",
+    "commercial/kit/07-notion-import-desk/01-Launch-Checklist.md",
+    "commercial/kit/07-notion-import-desk/02-SKU-Release-Ledger.csv",
+    "commercial/kit/07-notion-import-desk/03-Order-Reconciliation-Log.csv",
     "commercial/kit/kit.manifest.json"
   ]
 }

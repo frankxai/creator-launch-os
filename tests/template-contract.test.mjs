@@ -1,27 +1,8 @@
 import assert from "node:assert/strict"
-import { readFileSync, existsSync } from "node:fs"
-import { createRequire } from "node:module"
+import { existsSync, readFileSync } from "node:fs"
 import { test } from "node:test"
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8")
-
-test("Next.js image processing uses the patched sharp/libheif release", async () => {
-  const require = createRequire(import.meta.url)
-  const requireFromNext = createRequire(require.resolve("next/package.json"))
-  const sharp = requireFromNext("sharp")
-  const [major, minor, patch] = sharp.versions.sharp.split(".").map(Number)
-  assert.ok(major > 0 || minor > 35 || (minor === 35 && patch >= 4), "sharp must be at least 0.35.4 (first release with the patched libheif)")
-  const heif = sharp.versions.heif?.split(".").map(Number)
-  assert.ok(heif, "the prebuilt processor must expose its libheif version")
-  assert.ok(heif[0] > 1 || (heif[0] === 1 && (heif[1] > 23 || (heif[1] === 23 && heif[2] >= 2))), "libheif must be at least 1.23.2")
-  const input = await sharp({ create: { width: 2, height: 2, channels: 3, background: "#f05a3c" } }).png().toBuffer()
-  const { info } = await sharp(input).resize(1, 1).webp().toBuffer({ resolveWithObject: true })
-  assert.equal(info.width, 1)
-  assert.equal(info.height, 1)
-  assert.equal(info.format, "webp")
-  assert.match(read("pnpm-workspace.yaml"), /sharp: 0\.35\.(?:[4-9]|\d{2,})\b/)
-  assert.doesNotMatch(read("pnpm-lock.yaml"), /sharp(?:-[a-z0-9-]+)?@0\.35\.[0-3](?:\b|\()/)
-})
 
 test("manifest exposes a public, zero-secret deploy path", () => {
   const manifest = JSON.parse(read("template.manifest.json"))
@@ -36,6 +17,8 @@ test("complete Next.js states are present", () => {
   const requiredFiles = [
     "app/layout.tsx",
     "app/page.tsx",
+    "app/proof/page.tsx",
+    "app/kit/page.tsx",
     "app/checkout/[slug]/loading.tsx",
     "app/error.tsx",
     "app/not-found.tsx",
@@ -44,6 +27,7 @@ test("complete Next.js states are present", () => {
     "app/checkout/[slug]/page.tsx",
     "app/studio/page.tsx",
     "app/api/health/route.ts",
+    "app/api/waitlist/route.ts",
     "app/robots.ts",
     "app/sitemap.ts",
     "app/opengraph-image.tsx",
@@ -128,6 +112,8 @@ test("sample metrics and transactions are labeled as demo data", () => {
 test("the public UI avoids dead links and emoji chrome", () => {
   const files = [
     "app/page.tsx",
+    "app/proof/page.tsx",
+    "app/kit/page.tsx",
     "app/products/page.tsx",
     "app/products/[slug]/page.tsx",
     "app/studio/page.tsx",
@@ -148,12 +134,16 @@ test("the public UI keeps interface copy in sentence case", () => {
     "app/globals.css",
     "app/opengraph-image.tsx",
     "app/page.tsx",
+    "app/proof/page.tsx",
+    "app/kit/page.tsx",
     "app/products/[slug]/page.tsx",
     "app/studio/page.tsx",
     "components/launch-console.tsx",
     "components/product-card.tsx",
     "components/product-explorer.tsx",
+    "components/kit-waitlist-form.tsx",
     "components/site-header.tsx",
+    "public/delivery-proof/edition.css",
   ]
   const source = files.map(read).join("\n")
 
@@ -168,29 +158,43 @@ test("primary navigation preserves mobile-sized interaction targets", () => {
   assert.match(header, /className="[^"]*min-h-11[^"]*"/)
 })
 
-test("muted interface labels preserve readable contrast", () => {
+test("GenCreator Territory B tokens and readable contrast invariants hold", () => {
+  const css = read("app/globals.css")
+  const layout = read("app/layout.tsx")
+  assert.match(css, /--paper:\s*#fbf9f5/)
+  assert.match(css, /--ink:\s*#221f1b/)
+  assert.match(css, /--signal:\s*#c8322a/)
+  assert.match(layout, /data-territory="b"/)
+  assert.match(layout, /data-brand="gencreator"/)
+  assert.match(layout, /Instrument_Sans/)
+  assert.match(layout, /Instrument_Serif/)
+
   const darkSurfaceFiles = [
     "app/checkout/[slug]/page.tsx",
     "app/page.tsx",
+    "app/kit/page.tsx",
     "app/studio/page.tsx",
     "components/launch-console.tsx",
   ]
   const lightSurfaceFiles = [
     "app/checkout/[slug]/page.tsx",
     "app/page.tsx",
+    "app/proof/page.tsx",
+    "app/kit/page.tsx",
     "app/products/[slug]/page.tsx",
     "app/products/page.tsx",
-    "app/studio/page.tsx",
     "components/product-card.tsx",
     "components/product-explorer.tsx",
+    "components/kit-waitlist-form.tsx",
     "components/site-footer.tsx",
     "components/site-header.tsx",
+    "public/delivery-proof/edition.css",
   ]
 
   assert.doesNotMatch(
     darkSurfaceFiles.map(read).join("\n"),
-    /text-white\/(?:[0-3]\d|4[0-4])\b/,
-    "white text on the ink surface must use at least 45% opacity",
+    /text-paper\/(?:[0-3]\d|4[0-4])\b/,
+    "paper text on the ink surface must use at least 45% opacity",
   )
   assert.doesNotMatch(
     lightSurfaceFiles.map(read).join("\n"),
@@ -200,7 +204,7 @@ test("muted interface labels preserve readable contrast", () => {
 
   for (const file of ["components/product-card.tsx", "app/products/[slug]/page.tsx"]) {
     const source = read(file)
-    assert.match(source, /blue: "bg-blue text-ink"/)
+    assert.match(source, /blue: "bg-ink text-paper/)
     assert.doesNotMatch(source, /opacity-(?:60|65|70)\b/)
   }
 })

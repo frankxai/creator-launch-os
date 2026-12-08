@@ -46,7 +46,7 @@ test("accepts the commercial kit receipt format and rejects a different SKU", as
   }
   await page.goto("/delivery-proof/index.html")
   await page.locator("#file").setInputFiles({name:"received.zip", mimeType:"application/zip", buffer:file})
-  for (const [sku, output] of [["sku_creator_launch_os_v1","Match."], ["unrelated","Unable to compare."]]) {
+  for (const [sku, output] of [["sku_creator_launch_os_v1","Match."], ["sku_custom_pack_v1","Match."], ["unrelated","Unable to compare."]]) {
     await page.locator("#receipt").setInputFiles({name:"receipt.json", mimeType:"application/json",
       buffer:Buffer.from(JSON.stringify({...kit, sku_id:sku}))})
     await page.getByRole("button", {name:"Compare files"}).click()

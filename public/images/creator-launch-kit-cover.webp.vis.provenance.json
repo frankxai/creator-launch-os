@@ -1,0 +1,46 @@
+{
+  "$schema": "https://frankx.ai/schemas/vis-provenance-sidecar.schema.json",
+  "schema_version": "1.0.0",
+  "asset": {
+    "asset_id": "sha256:45b1082ba17451ce",
+    "media_type": "image",
+    "sha256": "45b1082ba17451cef6b200d7290607beb75eea6d73be44d3886a9d8c08ba2bcc",
+    "local_path": null,
+    "relative_path": "public/images/creator-launch-kit-cover.webp"
+  },
+  "generation": {
+    "provider": "antigravity",
+    "model": "gemini-3.1-flash-image",
+    "prompt": "Overhead flat-lay studio still life photograph on warm off-white uncoated cotton paper (#fbf9f5) with visible natural paper fiber texture. Positioned cleanly in an editorial grid composition: a matte charcoal-black archival linen clamshell box (#221f1b) slightly ajar, revealing a neat stack of blank crisp cream uncoated specimen sheets beside it. Emerging from the sheets is a single minimalist crimson-red woven linen ribbon bookmark and small crimson registration paper tab (#c8322a). Resting alongside the stack are a minimal brushed stainless steel architectural ruler with clean unmarked calibration ticks only and a small completely blank cream index card. Soft directional northern window daylight from the upper left casting crisp, gentle natural shadows. Museum-grade editorial product photography aesthetic, quiet independent print house feel, subtle natural film grain, sharp focus throughout. Completely blank paper surfaces with zero text, zero words, zero letters, zero numbers, zero logos, zero screens, zero people.",
+    "negative_prompt": "text, letters, numbers, logos, screens, laptops, people, neon, gradients, 3d blobs",
+    "seed": null,
+    "settings": {
+      "brand": "gencreator",
+      "territory": "B: new creative publishing",
+      "aspect_ratio": "4:3",
+      "width": 1200,
+      "height": 896,
+      "converted_with": "sharp-webp-q86"
+    },
+    "output_paths": [
+      "public/images/creator-launch-kit-cover.webp"
+    ],
+    "created_at": "2026-12-08T03:33:00.000Z"
+  },
+  "agent": {
+    "coding_agent": "antigravity",
+    "repo": "creator-launch-os",
+    "session_ref": null,
+    "summary": "Editorial still-life cover for Creator Launch OS Commercial Kit under GenCreator Territory B (#fbf9f5, #221f1b, #c8322a)."
+  },
+  "evaluation": {
+    "brand": "gencreator",
+    "status": "approved",
+    "reviewed_by": "flagship-product-lead",
+    "notes": "Inspected full image visually: warm cotton deckle paper, charcoal linen clamshell box, blank cream specimen sheets, crimson ribbon & registration tab, clean ruler, zero fake text or AI slop."
+  },
+  "rights": {
+    "rights_status": "generated-owned",
+    "license": "Repository MIT / GenCreator brand review pending"
+  }
+}

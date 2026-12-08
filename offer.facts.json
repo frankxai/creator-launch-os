@@ -11,11 +11,11 @@
     "license": "MIT",
     "price_state": "free",
     "includes": [
-      "Deployable Next.js storefront, catalog and product pages",
-      "Honest checkout handoff with a no-payment preview",
-      "Merchant-agnostic commerce adapter with a fixture test mode",
-      "Sample release studio and six editable template studies",
-      "Contract tests, CI and a reproducible release package"
+      "Deployable Next.js 16 storefront, catalog, /proof desk and product pages",
+      "Honest checkout handoff and fail-closed waitlist adapter (Upstash KV / Supabase)",
+      "Merchant-agnostic HMAC commerce adapter with fixture rehearsal mode",
+      "Delivery proof workbench, print PDF and offline verification-skill.zip",
+      "Agent-readable manifest, CLI presets, contract tests, CI and reproducible release ZIP"
     ]
   },
   "kit": {
@@ -23,14 +23,16 @@
     "license": "commercial_terms_draft",
     "contents_manifest": "commercial/kit/kit.manifest.json",
     "includes": [
-      "Launch playbook from fresh clone to first paid order",
+      "7-Day Launch Playbook (Markdown and print-grade PDF)",
       "Product, listing and offer manifest pack",
-      "Merchant integration guide for the commerce adapter",
-      "Fulfillment and reconciliation runbook",
-      "Refund and support policy templates",
-      "Funnel telemetry schema"
+      "Merchant integration guide for the HMAC commerce adapter",
+      "Fulfillment, refund revocation and reconciliation runbook",
+      "Synced refund and support policy templates",
+      "Funnel telemetry JSON schema",
+      "Notion-importable launch desk (Markdown checklist and CSV databases)"
     ],
     "excludes": [
+      "GSAP and @gsap/react stay inside the free MIT core (separate license review required before commercial bundling)",
       "A live merchant adapter until one merchant is chosen and reviewed",
       "Hosting, merchant fees or a merchant account",
       "Done-for-you setup or custom engineering"

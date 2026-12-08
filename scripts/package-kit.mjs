@@ -78,7 +78,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     const result = buildKit(args.length ? { output: args[1] } : {})
     console.log("Packaged " + result.receipt.files.length + " kit files from " + result.receipt.source.revision)
     console.log(result.directory)
-    console.log("PACKAGED_NOT_RELEASED ΓÇö the kit is not for sale until checkout and delivery are proven")
+    console.log("PACKAGED_NOT_RELEASED — the kit is not for sale until checkout and delivery are proven")
   } catch (error) {
     console.error(error.message)
     process.exitCode = 1

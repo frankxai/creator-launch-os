@@ -25,14 +25,16 @@ function resolveContactEmail() {
 }
 
 export const siteConfig = {
-  name: "Edition Zero",
+  name: "GenCreator",
   productName: "Creator Launch OS",
   description:
-    "A free, deployable storefront and release studio for independent creators.",
+    "Self-hosted Next.js 16 storefront with tested HMAC webhook delivery, refund revocation, and agent-readable offer manifests.",
   url: resolveSiteUrl(),
   email: resolveContactEmail(),
   sourceUrl,
   navigation: [
+    { label: "Proof", href: "/proof" },
+    { label: "Commercial Kit", href: "/kit" },
     { label: "Releases", href: "/products" },
     { label: "Studio", href: "/studio" },
     { label: "Source", href: sourceUrl },

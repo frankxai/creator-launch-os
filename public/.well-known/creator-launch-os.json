@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0.0",
+  "name": "Creator Launch OS",
+  "brand_id": "brand_gencreator",
+  "repository": "https://github.com/frankxai/creator-launch-os",
+  "agent_manifest": "/agent-manifest.json",
+  "docs": "docs/AGENT-EXECUTION-CONTRACT.md",
+  "verification_skill_zip": "/delivery-proof/verification-skill.zip",
+  "cli": "node scripts/launch-agent.mjs preset-manifest"
+}

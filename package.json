@@ -15,6 +15,8 @@
     "commerce:rehearse": "node scripts/commerce-rehearsal.mjs",
     "package:release": "node scripts/package-release.mjs",
     "package:kit": "node scripts/package-kit.mjs",
+    "pdf:playbook": "node scripts/build-playbook-pdf.mjs",
+    "agent:check": "node scripts/launch-agent.mjs",
     "template:briefs": "node scripts/export-template-briefs.mjs",
     "verify": "pnpm run type-check && pnpm run lint && pnpm run test && pnpm run build",
     "tokens:export": "node scripts/export-design-tokens.mjs",

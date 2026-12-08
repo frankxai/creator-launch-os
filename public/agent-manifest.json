@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0.0",
+  "name": "Creator Launch OS",
+  "brand_id": "brand_gencreator",
+  "repository": "https://github.com/frankxai/creator-launch-os",
+  "contract_docs": "docs/AGENT-EXECUTION-CONTRACT.md",
+  "canonical_facts": "offer.facts.json",
+  "product_manifest": "product.manifest.yaml",
+  "listing_manifest": "marketplace.listing.yaml",
+  "kit_manifest": "commercial/kit/kit.manifest.json",
+  "telemetry_schema": "commercial/kit/06-funnel-telemetry.schema.json",
+  "verification_skill": {
+    "name": "verify-creator-delivery",
+    "archive_url": "/delivery-proof/verification-skill.zip",
+    "install_paths": [".agents/skills/verify-creator-delivery", ".claude/skills/verify-creator-delivery"]
+  },
+  "routes": {
+    "landing": "/",
+    "products": "/products",
+    "proof": "/proof",
+    "kit": "/kit",
+    "studio": "/studio",
+    "delivery_workbench": "/delivery-proof/index.html",
+    "health": "/api/health",
+    "waitlist": "/api/waitlist",
+    "commerce_webhook": "/api/commerce/webhook",
+    "commerce_delivery": "/api/commerce/delivery"
+  },
+  "presets": [
+    {
+      "id": "verify-offer",
+      "command": "node scripts/launch-agent.mjs verify-offer offer.facts.json",
+      "zero_secrets": true
+    },
+    {
+      "id": "verify-telemetry",
+      "command": "node scripts/launch-agent.mjs verify-telemetry <events.jsonl>",
+      "zero_secrets": true
+    },
+    {
+      "id": "verify-delivery",
+      "command": "node scripts/launch-agent.mjs verify-delivery <receipt.json> <artifact> [--member <path>]",
+      "zero_secrets": true
+    },
+    {
+      "id": "commerce-rehearsal",
+      "command": "node scripts/commerce-rehearsal.mjs http://127.0.0.1:3000",
+      "requires": ["COMMERCE_MODE=test", "COMMERCE_MERCHANT=fixture", "COMMERCE_WEBHOOK_SECRET", "COMMERCE_DELIVERY_SECRET"]
+    }
+  ]
+}

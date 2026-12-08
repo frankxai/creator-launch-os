@@ -42,11 +42,11 @@ export function HomeMotion({ children }: PropsWithChildren) {
           const heroLines = Array.from(root.querySelectorAll<HTMLElement>("[data-hero-line]"))
           const heroFollow = Array.from(root.querySelectorAll<HTMLElement>("[data-hero-follow]"))
           const heroStage = root.querySelector<HTMLElement>("[data-hero-stage]")
-          const heroLenses = Array.from(root.querySelectorAll<HTMLElement>("[data-depth]"))
+          const heroDepthItems = Array.from(root.querySelectorAll<HTMLElement>("[data-depth]"))
           let cleanupPointer: (() => void) | undefined
 
           if (conditions.reduceMotion) {
-            gsap.set([...heroLines, ...heroFollow, ...heroLenses, ...(heroStage ? [heroStage] : [])], {
+            gsap.set([...heroLines, ...heroFollow, ...heroDepthItems, ...(heroStage ? [heroStage] : [])], {
               clearProps: "transform,opacity,visibility",
             })
             return
@@ -57,57 +57,43 @@ export function HomeMotion({ children }: PropsWithChildren) {
 
           heroTimeline
             .from(heroLines, {
-              yPercent: 22,
+              yPercent: 18,
               autoAlpha: 0,
-              duration: desktop ? 0.82 : 0.55,
-              stagger: desktop ? 0.08 : 0.045,
+              duration: desktop ? 0.72 : 0.45,
+              stagger: desktop ? 0.06 : 0.04,
             })
             .from(
               heroFollow,
               {
-                y: 18,
+                y: 14,
                 autoAlpha: 0,
-                duration: desktop ? 0.56 : 0.42,
-                stagger: 0.07,
+                duration: desktop ? 0.5 : 0.36,
+                stagger: 0.05,
               },
-              desktop ? "-=0.48" : "-=0.32",
+              desktop ? "-=0.4" : "-=0.25",
             )
 
           if (heroStage) {
             heroTimeline.from(
               heroStage,
               {
-                y: desktop ? 34 : 20,
-                rotate: desktop ? 1.8 : 0,
-                scale: desktop ? 0.965 : 0.985,
+                y: desktop ? 24 : 14,
+                scale: desktop ? 0.98 : 0.99,
                 autoAlpha: 0,
-                duration: desktop ? 0.9 : 0.62,
+                duration: desktop ? 0.78 : 0.5,
               },
-              desktop ? "-=0.72" : "-=0.46",
+              desktop ? "-=0.6" : "-=0.35",
             )
           }
 
-          heroTimeline.from(
-            heroLenses,
-            {
-              y: 14,
-              scale: 0.92,
-              autoAlpha: 0,
-              duration: 0.5,
-              stagger: 0.06,
-            },
-            "-=0.48",
-          )
-
-          if (heroStage && conditions.finePointer) {
+          if (heroStage && heroDepthItems.length && conditions.finePointer) {
             let bounds = heroStage.getBoundingClientRect()
-            const movers = heroLenses.map((lens) => {
-              const depth = Number.parseFloat(lens.dataset.depth ?? "8")
-
+            const movers = heroDepthItems.map((item) => {
+              const depth = Number.parseFloat(item.dataset.depth ?? "6")
               return {
                 depth,
-                x: gsap.quickTo(lens, "x", { duration: 0.42, ease: "power3.out" }),
-                y: gsap.quickTo(lens, "y", { duration: 0.42, ease: "power3.out" }),
+                x: gsap.quickTo(item, "x", { duration: 0.4, ease: "power3.out" }),
+                y: gsap.quickTo(item, "y", { duration: 0.4, ease: "power3.out" }),
               }
             })
 
@@ -118,14 +104,13 @@ export function HomeMotion({ children }: PropsWithChildren) {
             const handlePointerMove = (event: PointerEvent) => {
               const normalizedX = ((event.clientX - bounds.left) / bounds.width - 0.5) * 2
               const normalizedY = ((event.clientY - bounds.top) / bounds.height - 0.5) * 2
-
               movers.forEach((mover) => {
                 mover.x(normalizedX * mover.depth)
                 mover.y(normalizedY * mover.depth)
               })
             }
 
-            const resetLenses = () => {
+            const resetDepth = () => {
               movers.forEach((mover) => {
                 mover.x(0)
                 mover.y(0)
@@ -134,13 +119,13 @@ export function HomeMotion({ children }: PropsWithChildren) {
 
             heroStage.addEventListener("pointerenter", updateBounds)
             heroStage.addEventListener("pointermove", handlePointerMove)
-            heroStage.addEventListener("pointerleave", resetLenses)
+            heroStage.addEventListener("pointerleave", resetDepth)
             window.addEventListener("resize", updateBounds, { passive: true })
 
             cleanupPointer = () => {
               heroStage.removeEventListener("pointerenter", updateBounds)
               heroStage.removeEventListener("pointermove", handlePointerMove)
-              heroStage.removeEventListener("pointerleave", resetLenses)
+              heroStage.removeEventListener("pointerleave", resetDepth)
               window.removeEventListener("resize", updateBounds)
             }
           }
@@ -152,8 +137,8 @@ export function HomeMotion({ children }: PropsWithChildren) {
             const storyProgress = root.querySelector<HTMLElement>("[data-story-progress]")
 
             if (story && storyPanels.length === 3 && storySteps.length === 3 && storyProgress) {
-              gsap.set(storyPanels.slice(1), { autoAlpha: 0, y: 24 })
-              gsap.set(storySteps.slice(1), { opacity: 0.42 })
+              gsap.set(storyPanels.slice(1), { autoAlpha: 0, y: 18 })
+              gsap.set(storySteps.slice(1), { opacity: 0.58 })
               gsap.set(storyProgress, { scaleY: 0.08, transformOrigin: "top" })
 
               gsap
@@ -168,13 +153,13 @@ export function HomeMotion({ children }: PropsWithChildren) {
                   },
                 })
                 .to(storyProgress, { scaleY: 0.5, duration: 1 }, 0)
-                .to(storySteps[0], { opacity: 0.42, duration: 0.22 }, 0.5)
-                .to(storyPanels[0], { autoAlpha: 0, y: -20, duration: 0.22 }, 0.5)
+                .to(storySteps[0], { opacity: 0.58, duration: 0.22 }, 0.5)
+                .to(storyPanels[0], { autoAlpha: 0, y: -16, duration: 0.22 }, 0.5)
                 .to(storySteps[1], { opacity: 1, duration: 0.22 }, 0.56)
                 .to(storyPanels[1], { autoAlpha: 1, y: 0, duration: 0.24 }, 0.56)
                 .to(storyProgress, { scaleY: 1, duration: 1 }, 1)
-                .to(storySteps[1], { opacity: 0.42, duration: 0.22 }, 1.5)
-                .to(storyPanels[1], { autoAlpha: 0, y: -20, duration: 0.22 }, 1.5)
+                .to(storySteps[1], { opacity: 0.58, duration: 0.22 }, 1.5)
+                .to(storyPanels[1], { autoAlpha: 0, y: -16, duration: 0.22 }, 1.5)
                 .to(storySteps[2], { opacity: 1, duration: 0.22 }, 1.56)
                 .to(storyPanels[2], { autoAlpha: 1, y: 0, duration: 0.24 }, 1.56)
             }

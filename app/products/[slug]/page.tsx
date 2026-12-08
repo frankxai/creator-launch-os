@@ -11,10 +11,10 @@ type ProductPageProps = {
   params: Promise<{ slug: string }>
 }
 
-const accentStyles = {
-  coral: "bg-coral text-ink",
-  acid: "bg-acid text-ink",
-  blue: "bg-blue text-ink",
+const editionSurfaces = {
+  coral: "bg-paper-laid text-ink border border-line",
+  acid: "bg-paper-deep text-ink border border-line",
+  blue: "bg-ink text-paper border border-ink",
 } as const
 
 export function generateStaticParams() {
@@ -45,48 +45,57 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
   const checkoutHref = getCheckoutHref(product.slug)
   const isLiveCheckout = hasLiveCheckout(product.slug)
+  const isInverse = product.accent === "blue"
 
   return (
     <main id="main-content">
-      <section className="border-b border-line py-8">
+      <section className="border-b border-line py-6">
         <div className="shell">
-          <Link href="/products" className="inline-flex items-center gap-2 text-sm font-semibold text-ink/60 hover:text-ink">
+          <Link href="/products" className="inline-flex items-center gap-2 text-sm font-medium text-ink/75 hover:text-ink">
             <ArrowLeft className="size-4" aria-hidden="true" />
-            All releases
+            All sample releases
           </Link>
         </div>
       </section>
 
       <section className="border-b border-line">
         <div className="shell grid gap-10 py-12 sm:py-16 lg:grid-cols-[0.92fr_1.08fr] lg:items-stretch">
-          <div className={cn("relative flex min-h-[430px] flex-col justify-between overflow-hidden rounded-[2rem] p-7 sm:p-9", accentStyles[product.accent])}>
+          <div className={cn("relative flex min-h-[390px] flex-col justify-between overflow-hidden p-7 sm:p-9", editionSurfaces[product.accent])}>
             <div className="flex items-start justify-between gap-5">
-              <span className="eyebrow">Edition {product.edition}</span>
-              <span className="rounded-full border border-current/20 px-3 py-1 font-mono text-[10px] tracking-wider">{product.category}</span>
+              <span className={cn("inline-flex items-center gap-2 font-mono text-xs", isInverse ? "text-paper/85" : "text-ink/80")}>
+                <span aria-hidden="true" className="inline-block size-2 rounded-full bg-signal" />
+                Sample edition {product.edition}
+              </span>
+              <span className={cn("border px-3 py-1 font-mono text-xs", isInverse ? "border-paper/25 text-paper/85" : "border-ink/20 text-ink")}>
+                {product.category}
+              </span>
             </div>
             <div>
-              <p className="font-mono text-[10px] tracking-[0.16em]">{product.format}</p>
-              <h1 className="text-balance mt-3 max-w-xl font-serif text-6xl leading-[0.92] sm:text-7xl">{product.title}</h1>
+              <p className={cn("font-mono text-xs", isInverse ? "text-paper/75" : "text-muted")}>{product.format}</p>
+              <h1 className="text-balance mt-3 max-w-xl font-serif text-5xl font-normal leading-[0.95] sm:text-6xl">
+                {product.title}
+              </h1>
             </div>
-            <span aria-hidden="true" className="absolute -bottom-16 -right-10 font-serif text-[15rem] leading-none opacity-[0.08]">{product.edition}</span>
           </div>
 
-          <div className="flex flex-col justify-between py-2 lg:py-5">
+          <div className="flex flex-col justify-between py-2 lg:py-4">
             <div>
-              <p className="eyebrow text-muted">{product.eyebrow}</p>
-              <p className="text-balance mt-5 text-3xl font-semibold leading-tight tracking-[-0.03em] sm:text-4xl">{product.description}</p>
-              <p className="mt-6 max-w-2xl text-base leading-8 text-ink/62">{product.longDescription}</p>
+              <p className="font-mono text-xs text-muted">{product.eyebrow}</p>
+              <p className="text-balance mt-4 font-serif text-3xl font-normal leading-tight text-ink sm:text-4xl">
+                {product.description}
+              </p>
+              <p className="mt-6 max-w-2xl text-base leading-8 text-ink/80">{product.longDescription}</p>
             </div>
 
             <div className="mt-10 border-t border-line pt-6">
               <div className="flex flex-wrap items-end justify-between gap-5">
                 <div>
-                  <p className="font-mono text-[10px] tracking-[0.15em] text-muted">One-time purchase</p>
-                  <p className="mt-1 text-4xl font-semibold tracking-tight">{formatPrice(product.price)}</p>
+                  <p className="font-mono text-xs text-muted">Sample one-time price</p>
+                  <p className="mt-1 text-4xl font-semibold tracking-tight text-ink">{formatPrice(product.price)}</p>
                 </div>
                 <Link
                   href={checkoutHref}
-                  className="inline-flex min-h-12 items-center gap-2 rounded-full bg-ink px-6 text-sm font-semibold text-paper transition-transform hover:-translate-y-0.5"
+                  className="press-action inline-flex min-h-12 items-center gap-2 bg-ink px-6 text-sm font-medium text-paper hover:bg-ink-soft"
                 >
                   {isLiveCheckout ? "Buy this release" : "Preview checkout"}
                   <ArrowRight className="size-4" aria-hidden="true" />
@@ -102,28 +111,28 @@ export default async function ProductPage({ params }: ProductPageProps) {
         </div>
       </section>
 
-      <section className="bg-paper-bright py-16 sm:py-24">
-        <div className="shell grid gap-14 lg:grid-cols-2">
+      <section className="bg-paper-bright py-14 sm:py-20">
+        <div className="shell grid gap-12 lg:grid-cols-2">
           <div>
-            <p className="eyebrow text-muted">Inside the release</p>
-            <h2 className="mt-4 text-4xl font-semibold tracking-[-0.04em]">Everything listed. Nothing implied.</h2>
-            <ul className="mt-8 divide-y divide-line border-y border-line">
+            <p className="eyebrow text-muted">Inside the sample release</p>
+            <h2 className="mt-3 font-serif text-3xl font-normal text-ink sm:text-4xl">Everything listed. Nothing implied.</h2>
+            <ul className="mt-7 divide-y divide-line border-y border-line">
               {product.includes.map((item) => (
-                <li key={item} className="flex items-center gap-3 py-4 text-[15px]">
-                  <Check className="size-4 shrink-0 text-blue" aria-hidden="true" />
+                <li key={item} className="flex items-center gap-3 py-4 text-[15px] text-ink/90">
+                  <Check className="size-4 shrink-0 text-ink" aria-hidden="true" />
                   {item}
                 </li>
               ))}
             </ul>
           </div>
           <div>
-            <p className="eyebrow text-muted">Designed outcome</p>
-            <h2 className="mt-4 text-4xl font-semibold tracking-[-0.04em]">The work this should change.</h2>
-            <ol className="mt-8 space-y-5">
+            <p className="eyebrow text-muted">Intended outcome</p>
+            <h2 className="mt-3 font-serif text-3xl font-normal text-ink sm:text-4xl">The work this should change.</h2>
+            <ol className="mt-7 space-y-4">
               {product.outcomes.map((outcome, index) => (
-                <li key={outcome} className="grid grid-cols-[36px_1fr] gap-4 border-b border-line pb-5">
+                <li key={outcome} className="grid grid-cols-[36px_1fr] gap-4 border-b border-line pb-4">
                   <span className="font-mono text-xs text-muted">0{index + 1}</span>
-                  <span className="text-[15px] leading-7 text-ink/72">{outcome}</span>
+                  <span className="text-[15px] leading-7 text-ink/85">{outcome}</span>
                 </li>
               ))}
             </ol>
@@ -131,19 +140,19 @@ export default async function ProductPage({ params }: ProductPageProps) {
         </div>
       </section>
 
-      <section className="border-y border-line py-12">
+      <section className="border-y border-line bg-paper py-12">
         <div className="shell grid gap-6 sm:grid-cols-3">
           <div className="flex gap-3">
-            <PackageCheck className="size-5 text-coral" aria-hidden="true" />
-            <div><p className="text-sm font-semibold">Delivery</p><p className="mt-1 text-sm text-muted">{product.delivery}</p></div>
+            <PackageCheck className="size-5 text-ink" aria-hidden="true" />
+            <div><p className="text-sm font-semibold text-ink">Delivery</p><p className="mt-1 text-sm text-muted">{product.delivery}</p></div>
           </div>
           <div className="flex gap-3">
-            <Clock3 className="size-5 text-coral" aria-hidden="true" />
-            <div><p className="text-sm font-semibold">Last updated</p><p className="mt-1 text-sm text-muted">{product.updatedAt}</p></div>
+            <Clock3 className="size-5 text-ink" aria-hidden="true" />
+            <div><p className="text-sm font-semibold text-ink">Sample date</p><p className="mt-1 text-sm text-muted">{product.updatedAt}</p></div>
           </div>
           <div>
-            <p className="text-sm font-semibold">License</p>
-            <p className="mt-1 text-sm text-muted">Personal use · sample policy</p>
+            <p className="text-sm font-semibold text-ink">License</p>
+            <p className="mt-1 text-sm text-muted">MIT sample catalog item</p>
           </div>
         </div>
       </section>
