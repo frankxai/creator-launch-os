@@ -1,6 +1,6 @@
 .atelier {
-  background: #eeece5;
-  color: #25261f;
+  background: #fbf9f5;
+  color: #221f1b;
   padding: 24px 0 0;
 }
 .atelierShell {
@@ -8,8 +8,8 @@
   margin-inline: auto;
 }
 .atelier :where(button, a, input, textarea, summary):focus-visible {
-  outline: 3px solid #536c29;
-  outline-offset: 4px;
+  outline: 2px solid #1361a4;
+  outline-offset: 3px;
 }
 .atelier button {
   cursor: pointer;
@@ -30,7 +30,7 @@
 .atelierFooter {
   justify-content: space-between;
   font-size: 12px;
-  color: #606258;
+  color: #575148;
 }
 .topline a,
 .atelierFooter a {
@@ -44,7 +44,7 @@
   padding: 48px 0 44px;
 }
 .kicker {
-  font-family: var(--font-geist-mono), monospace;
+  font-family: var(--font-ibm-plex-mono), monospace;
   font-size: 11px;
   letter-spacing: 0.035em;
   line-height: 1.6;
@@ -58,7 +58,7 @@
 }
 .intro h1 em,
 .handoff h2 em {
-  font-family: var(--font-newsreader), serif;
+  font-family: var(--font-instrument-serif), serif;
   font-weight: 400;
 }
 .introAside {
@@ -73,7 +73,7 @@
 .introAside > span {
   display: block;
   margin-top: 12px;
-  color: #606258;
+  color: #575148;
   font-size: 12px;
   line-height: 1.7;
 }
@@ -89,7 +89,7 @@
   font-weight: 600;
 }
 .sectionHeading > span {
-  color: #606258;
+  color: #575148;
   font-size: 11px;
 }
 .directions {
@@ -98,36 +98,36 @@
   gap: 8px;
 }
 .direction {
-  --swatch: #424738;
+  --swatch: #221f1b;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 8px;
   text-align: left;
   padding: 16px;
-  border: 1px solid #cecec1;
+  border: 1px solid #d5cfc2;
   border-top: 3px solid var(--swatch);
-  border-radius: 4px;
-  background: #f7f6ef;
+  border-radius: 2px;
+  background: #fffdf9;
   min-height: 126px;
   transition:
     background-color 0.15s,
     border-color 0.15s;
 }
 .direction:hover {
-  background: #e8e9dc;
+  background: #f4f0e7;
 }
 .direction[aria-pressed="true"] {
-  background: #252c20;
-  color: #fcf9ec;
-  border-color: #252c20;
+  background: #221f1b;
+  color: #fbf9f5;
+  border-color: #221f1b;
 }
 .directionTop {
   display: flex;
   width: 100%;
   align-items: center;
   justify-content: space-between;
-  font-family: var(--font-geist-mono), monospace;
+  font-family: var(--font-ibm-plex-mono), monospace;
   font-size: 10px;
   margin-bottom: 8px;
 }
@@ -167,10 +167,10 @@
   justify-content: space-between;
   gap: 14px;
   padding: 14px 18px;
-  background: #faf9f3;
-  border: 1px solid #cecec1;
+  background: #fffdf9;
+  border: 1px solid #d5cfc2;
   border-bottom: 0;
-  border-radius: 7px 7px 0 0;
+  border-radius: 2px 2px 0 0;
 }
 .previewToolbar > div:first-child {
   display: flex;
@@ -183,13 +183,13 @@
 }
 .previewToolbar > div > span {
   font-size: 12px;
-  color: #606258;
+  color: #575148;
 }
 .canvasControls {
   display: flex;
-  border: 1px solid #d8d7cd;
+  border: 1px solid #d5cfc2;
   padding: 3px;
-  border-radius: 7px;
+  border-radius: 2px;
   gap: 2px;
 }
 .canvasControls button {
@@ -200,16 +200,16 @@
   min-width: 62px;
   min-height: 44px;
   padding: 5px 10px;
-  border-radius: 4px;
+  border-radius: 2px;
   font-size: 11px;
 }
 .canvasControls button[aria-pressed="true"] {
-  background: #e6e8da;
+  background: #eae4d8;
 }
 .previewStage {
   padding: 20px;
-  background: #dbddd2;
-  border: 1px solid #cecec1;
+  background: #eae4d8;
+  border: 1px solid #d5cfc2;
 }
 .previewCanvas {
   container-type: inline-size;
@@ -238,7 +238,7 @@
   font-weight: 600;
 }
 .studyToolbar p {
-  color: #606258;
+  color: #575148;
 }
 .studyToolbar a,
 .studyLink a {
@@ -258,7 +258,7 @@
   font-size: 12px;
 }
 .studyLink span {
-  color: #606258;
+  color: #575148;
   font-size: 11px;
 }
 .importSection {
@@ -267,19 +267,19 @@
   gap: 32px;
   padding: clamp(20px, 3vw, 36px);
   margin-block: 32px;
-  border: 1px solid #cecec1;
-  background: #f7f6ef;
+  border: 1px solid #d5cfc2;
+  background: #f4f0e7;
   overflow-wrap: anywhere;
 }
 .importSection h2 {
-  font-family: var(--font-newsreader), serif;
+  font-family: var(--font-instrument-serif), serif;
   font-size: 32px;
   margin-block: 10px 16px;
 }
 .importSection p {
   font-size: 13px;
   line-height: 1.7;
-  color: #606258;
+  color: #575148;
 }
 .importSection label {
   display: block;
@@ -294,10 +294,10 @@
   font-size: 12px;
 }
 .importSection input::file-selector-button {
-  background: #e6e8da;
-  color: #25261f;
-  border: 1px solid #cecec1;
-  border-radius: 4px;
+  background: #eae4d8;
+  color: #221f1b;
+  border: 1px solid #d5cfc2;
+  border-radius: 2px;
   min-height: 44px;
   margin-right: 12px;
   padding-inline: 14px;
@@ -315,7 +315,7 @@
 }
 .importReview dt {
   margin-top: 14px;
-  color: #606258;
+  color: #575148;
   font-size: 11px;
 }
 .importReview dd {
@@ -332,7 +332,7 @@
 .importSection .importEmpty {
   align-self: center;
   padding-block: 40px;
-  font-family: var(--font-newsreader), serif;
+  font-family: var(--font-instrument-serif), serif;
   font-size: 28px;
   line-height: 1.3;
   max-width: 300px;
@@ -341,7 +341,7 @@
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  font-family: var(--font-geist-mono), monospace;
+  font-family: var(--font-ibm-plex-mono), monospace;
   background: #fffef7;
   color: #5a5b50;
   padding: 10px 22px;
@@ -352,7 +352,7 @@
 .previewFootnote {
   margin-top: 12px;
   font-size: 11px;
-  color: #606258;
+  color: #575148;
   line-height: 1.7;
   max-width: 820px;
 }
@@ -486,7 +486,7 @@
   padding: 24px 0;
 }
 .sleeveTitle em {
-  font-family: var(--font-newsreader), serif;
+  font-family: var(--font-instrument-serif), serif;
   font-weight: 400;
 }
 .sleeveBottom {
@@ -506,7 +506,7 @@
   padding-top: 30px;
 }
 .listeningRoom h3 {
-  font-family: var(--font-newsreader), serif;
+  font-family: var(--font-instrument-serif), serif;
   font-size: 28px;
   margin: 8px 0;
 }
@@ -589,7 +589,7 @@
   line-height: 1;
 }
 .lab .headline {
-  font-family: var(--font-newsreader), serif;
+  font-family: var(--font-instrument-serif), serif;
   font-size: clamp(38px, 6.8cqi, 78px);
   font-weight: 400;
   letter-spacing: -0.04em;
@@ -629,7 +629,7 @@
   display: block;
   font-size: 21px;
   font-weight: 400;
-  font-family: var(--font-newsreader), serif;
+  font-family: var(--font-instrument-serif), serif;
   margin-top: 5px;
 }
 .researchRow .kicker {
@@ -647,7 +647,7 @@
   transform: rotate(45deg);
 }
 .index {
-  font-family: var(--font-geist-mono), monospace;
+  font-family: var(--font-ibm-plex-mono), monospace;
   font-size: 11px;
   color: var(--muted);
 }
@@ -673,7 +673,7 @@
   padding-left: 30px;
 }
 .toolAside > span:first-child {
-  font-family: var(--font-geist-mono), monospace;
+  font-family: var(--font-ibm-plex-mono), monospace;
   font-size: 11px;
 }
 .toolAside p {
@@ -708,7 +708,7 @@
   border-right: 1px solid #d6dacc;
 }
 .toolPanel label {
-  font-family: var(--font-geist-mono), monospace;
+  font-family: var(--font-ibm-plex-mono), monospace;
   font-size: 11px;
 }
 .toolPanel textarea {
@@ -738,7 +738,7 @@
   color: #788066;
 }
 .toolEmpty h3 {
-  font-family: var(--font-newsreader), serif;
+  font-family: var(--font-instrument-serif), serif;
   font-size: 32px;
   line-height: 1.1;
   margin: 10px 0;
@@ -764,7 +764,7 @@
 }
 .toolResult li > span {
   color: #667456;
-  font-family: var(--font-geist-mono), monospace;
+  font-family: var(--font-ibm-plex-mono), monospace;
   font-size: 10px;
 }
 .portfolio {
@@ -790,7 +790,7 @@
   color: var(--muted);
 }
 .portfolio .headline {
-  font-family: var(--font-newsreader), serif;
+  font-family: var(--font-instrument-serif), serif;
   font-weight: 400;
   font-size: clamp(40px, 7cqi, 86px);
   letter-spacing: -0.04em;
@@ -818,7 +818,7 @@
 .casePoster > p {
   font-size: clamp(38px, 5cqi, 66px);
   line-height: 1;
-  font-family: var(--font-newsreader), serif;
+  font-family: var(--font-instrument-serif), serif;
   letter-spacing: -0.035em;
   padding: 25px 0;
 }
@@ -826,7 +826,7 @@
   padding-block: 10px;
 }
 .caseCopy h3 {
-  font-family: var(--font-newsreader), serif;
+  font-family: var(--font-instrument-serif), serif;
   font-size: 31px;
   line-height: 1.14;
   margin: 15px 0;
@@ -871,7 +871,7 @@
   padding: 48px 0;
 }
 .creator .headline {
-  font-family: var(--font-newsreader), serif;
+  font-family: var(--font-instrument-serif), serif;
   font-weight: 400;
   font-size: clamp(44px, 7cqi, 88px);
   letter-spacing: -0.04em;
@@ -891,7 +891,7 @@
   font-size: 10px;
 }
 .issueCover > p {
-  font-family: var(--font-newsreader), serif;
+  font-family: var(--font-instrument-serif), serif;
   font-size: clamp(36px, 5.4cqi, 65px);
   letter-spacing: -0.04em;
   line-height: 1;
@@ -905,7 +905,7 @@
   gap: 25px 60px;
 }
 .essay h3 {
-  font-family: var(--font-newsreader), serif;
+  font-family: var(--font-instrument-serif), serif;
   font-size: 30px;
   line-height: 1.2;
   margin: 12px 0;
@@ -924,7 +924,7 @@
   padding-left: 25px;
 }
 .essayMargin > span {
-  font-family: var(--font-newsreader), serif;
+  font-family: var(--font-instrument-serif), serif;
   font-size: 23px;
   color: var(--ink);
 }
@@ -970,11 +970,11 @@
   padding-left: 20px;
 }
 .dayPoster > span {
-  font-family: var(--font-geist-mono), monospace;
+  font-family: var(--font-ibm-plex-mono), monospace;
   font-size: 11px;
 }
 .dayPoster strong {
-  font-family: var(--font-newsreader), serif;
+  font-family: var(--font-instrument-serif), serif;
   font-weight: 400;
   font-size: clamp(96px, 22cqi, 260px);
   letter-spacing: -0.06em;
@@ -1014,7 +1014,7 @@
   font-size: 10px;
 }
 .days button > span:last-child {
-  font-family: var(--font-geist-mono), monospace;
+  font-family: var(--font-ibm-plex-mono), monospace;
   font-size: 17px;
 }
 .dayTask {
@@ -1024,7 +1024,7 @@
   padding: 30px;
 }
 .dayTask h3 {
-  font-family: var(--font-newsreader), serif;
+  font-family: var(--font-instrument-serif), serif;
   font-size: 32px;
   line-height: 1.15;
   margin: 12px 0;
@@ -1070,12 +1070,12 @@
   grid-template-columns: 1fr 1fr;
   gap: 70px;
   padding: 54px 0;
-  border-bottom: 1px solid #cecec1;
+  border-bottom: 1px solid #d5cfc2;
 }
 .editor > p {
   font-size: 12px;
   line-height: 1.8;
-  color: #626457;
+  color: #575148;
   max-width: 450px;
 }
 .reset {
@@ -1083,7 +1083,7 @@
   align-items: center;
   gap: 6px;
   min-height: 44px;
-  color: #626457;
+  color: #575148;
   font-size: 11px;
 }
 .editor label {
@@ -1093,16 +1093,16 @@
   margin: 20px 0 9px;
 }
 .editor label > span {
-  font-family: var(--font-geist-mono), monospace;
+  font-family: var(--font-ibm-plex-mono), monospace;
   font-size: 10px;
-  color: #626457;
+  color: #575148;
 }
 .editor input,
 .editor textarea {
   width: 100%;
-  border: 1px solid #bfc2b3;
-  border-radius: 4px;
-  background: #fafaf2;
+  border: 1px solid #d5cfc2;
+  border-radius: 2px;
+  background: #fffdf9;
   padding: 12px 14px;
   line-height: 1.7;
   font-size: 14px;
@@ -1122,7 +1122,7 @@
   margin: 18px 0;
 }
 .handoff > p:not(.kicker):not(.integrationLabel):not(.small):not(.status) {
-  color: #626457;
+  color: #575148;
   font-size: 13px;
   line-height: 1.9;
   max-width: 460px;
@@ -1140,18 +1140,18 @@
   justify-content: center;
   gap: 10px;
   min-height: 46px;
-  border-radius: 4px;
+  border-radius: 2px;
   padding: 10px 16px;
   font-size: 12px;
 }
 .primary {
-  background: #2c3b28;
-  color: #f5f5df;
+  background: #221f1b;
+  color: #fbf9f5;
 }
 .secondary {
-  border: 1px solid #bcc2ad;
-  color: #343e2d;
-  background: #f6f6ec;
+  border: 1px solid #d5cfc2;
+  color: #221f1b;
+  background: #fffdf9;
 }
 .integrationLabel {
   font-size: 12px;
@@ -1163,24 +1163,24 @@
   margin-bottom: 18px;
 }
 .handoff li {
-  border-bottom: 1px solid #d3d5c7;
+  border-bottom: 1px solid #d5cfc2;
   padding: 10px 0;
   font-size: 12px;
-  color: #626457;
+  color: #575148;
   line-height: 1.7;
 }
 .handoff > .small {
-  color: #626457;
+  color: #575148;
 }
 .status {
   font-size: 12px;
-  color: #355024;
+  color: #221f1b;
   min-height: 40px;
   margin-top: 15px;
   line-height: 1.7;
 }
 .briefDisclosure {
-  border-bottom: 1px solid #cecec1;
+  border-bottom: 1px solid #d5cfc2;
 }
 .briefDisclosure summary {
   display: flex;
@@ -1202,10 +1202,10 @@
 .briefDisclosure textarea {
   width: 100%;
   padding: 18px;
-  border: 1px solid #bfc2b3;
-  border-radius: 4px;
-  background: #fafaf2;
-  font-family: var(--font-geist-mono), monospace;
+  border: 1px solid #d5cfc2;
+  border-radius: 2px;
+  background: #fffdf9;
+  font-family: var(--font-ibm-plex-mono), monospace;
   font-size: 12px;
   line-height: 1.8;
   resize: vertical;

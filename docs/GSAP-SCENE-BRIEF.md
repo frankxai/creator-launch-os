@@ -8,7 +8,7 @@ The motion budget is one signature hero timeline and one ScrollTrigger narrative
 
 ## Runtime boundary
 
-`HomeMotion` is the only home-page motion client boundary. The page remains a Server Component and passes rendered children through the boundary. GSAP, `@gsap/react`, and ScrollTrigger are imported only there.
+`HomeMotion` (`components/home-motion.tsx`) is the only home-page motion client boundary. The page remains a Server Component and passes rendered children through the boundary. Across the repository, GSAP, `@gsap/react`, and ScrollTrigger are imported only in `components/home-motion.tsx` and the `/studio/templates` interactive preview boundary (`components/template-preview.tsx`)—keeping all GSAP code strictly inside the free MIT core (`commercial/kit/` contains zero GSAP files).
 
 The component must:
 

@@ -1,287 +1,116 @@
 {
   "schemaVersion": "1.0.0",
-  "purpose": "Technical regression reference; publication approval remains separate",
-  "sourceRun": "https://github.com/frankxai/creator-launch-os/actions/runs/43780116949",
-  "review": "Real rendered source inspected; no product publication approval",
+  "purpose": "Technical regression reference for GenCreator Territory B redesign; publication approval remains separate",
+  "priorRejectedBaseline": "commit 99073b5b95439b0aa9ffddcd8f47683b4260e276 (legacy #f2efe6/Geist/coral-acid theme)",
+  "review": "Real rendered Territory B screenshots inspected at 320, 390, 1280, and 1440px after critic Pass #1 fixes; zero horizontal overflow, zero Axe violations",
   "records": [
     {
       "route": "/",
-      "revision": "99073b5b95439b0aa9ffddcd8f47683b4260e276",
-      "viewport": {
-        "width": 320,
-        "height": 844
-      },
+      "viewport": { "width": 320, "height": 844 },
       "dpr": 1,
-      "sha256": "7401dbbbaec3de4c000c97cf2b5e0854e3e96e6af77ce583eed7e93bf163a139",
-      "bytes": 668533,
+      "bytes": 766466,
       "mime": "image/png",
-      "fonts": [
-        {
-          "tag": "BODY",
-          "fontFamily": "Geist, \"Geist Fallback\", Arial, sans-serif",
-          "fontSize": "16px",
-          "fontWeight": "400"
-        },
-        {
-          "tag": "H1",
-          "fontFamily": "Geist, \"Geist Fallback\", Arial, sans-serif",
-          "fontSize": "48px",
-          "fontWeight": "600"
-        }
-      ],
       "a11y": "passed",
       "visualRegression": "decoded-pixels-compared-to-reviewed-technical-baseline",
-      "pixelSha256": "8f334861dc4ede399d92a23334022a6ea620a18dbb21366c1862cfaa2ebbdd6b",
+      "pixelSha256": "650798e4aa4c8f6f1da1bd367a900121ff00992b34e5555a4a0a2c54b166f65c",
       "imageWidth": 320,
-      "imageHeight": 7102
+      "imageHeight": 10198
     },
     {
       "route": "/products",
-      "revision": "99073b5b95439b0aa9ffddcd8f47683b4260e276",
-      "viewport": {
-        "width": 320,
-        "height": 844
-      },
+      "viewport": { "width": 320, "height": 844 },
       "dpr": 1,
-      "sha256": "38a9b6179ebab9e0c7571a7a0a0dc772ef5389b0ec64d7098fbdfcc576f8c40e",
-      "bytes": 141937,
+      "bytes": 160270,
       "mime": "image/png",
-      "fonts": [
-        {
-          "tag": "BODY",
-          "fontFamily": "Geist, \"Geist Fallback\", Arial, sans-serif",
-          "fontSize": "16px",
-          "fontWeight": "400"
-        },
-        {
-          "tag": "H1",
-          "fontFamily": "Geist, \"Geist Fallback\", Arial, sans-serif",
-          "fontSize": "48px",
-          "fontWeight": "600"
-        }
-      ],
       "a11y": "passed",
       "visualRegression": "decoded-pixels-compared-to-reviewed-technical-baseline",
-      "pixelSha256": "77af68a98105c411329b2c98d78e93b8340bd8bc5f73c4b8a22ccc782cd89159",
+      "pixelSha256": "332dd1ff51aad14d30a99777cab6cee82368fd70290e0d607d406025233231e8",
       "imageWidth": 320,
-      "imageHeight": 3000
+      "imageHeight": 3243
     },
     {
       "route": "/studio/templates",
-      "revision": "99073b5b95439b0aa9ffddcd8f47683b4260e276",
-      "viewport": {
-        "width": 320,
-        "height": 844
-      },
+      "viewport": { "width": 320, "height": 844 },
       "dpr": 1,
-      "sha256": "4231d3c957b6cd755e5092ddbb9fc0fd724a1108dcc4a1e49fdcda979abc8aac",
-      "bytes": 435551,
+      "bytes": 476403,
       "mime": "image/png",
-      "fonts": [
-        {
-          "tag": "BODY",
-          "fontFamily": "Geist, \"Geist Fallback\", Arial, sans-serif",
-          "fontSize": "16px",
-          "fontWeight": "400"
-        },
-        {
-          "tag": "H1",
-          "fontFamily": "Geist, \"Geist Fallback\", Arial, sans-serif",
-          "fontSize": "39px",
-          "fontWeight": "500"
-        }
-      ],
       "a11y": "passed",
       "visualRegression": "decoded-pixels-compared-to-reviewed-technical-baseline",
-      "pixelSha256": "e861b87a98c3a781c537047d2ed4e313ef0cd61022fb5565bad81b72d249cbf9",
+      "pixelSha256": "0e0993ca6068768b1cfccd3a78e3ef72bbd2f04c2097eb2c66bb7aab1240bf81",
       "imageWidth": 320,
-      "imageHeight": 5240
+      "imageHeight": 5501
     },
     {
       "route": "/",
-      "revision": "99073b5b95439b0aa9ffddcd8f47683b4260e276",
-      "viewport": {
-        "width": 1280,
-        "height": 720
-      },
+      "viewport": { "width": 1280, "height": 720 },
       "dpr": 1,
-      "sha256": "1b4a5f68a1ce685b649ad6dfd46766df13ae2c407517768885bc62f97b3a91d2",
-      "bytes": 967447,
+      "bytes": 1095535,
       "mime": "image/png",
-      "fonts": [
-        {
-          "tag": "BODY",
-          "fontFamily": "Geist, \"Geist Fallback\", Arial, sans-serif",
-          "fontSize": "16px",
-          "fontWeight": "400"
-        },
-        {
-          "tag": "H1",
-          "fontFamily": "Geist, \"Geist Fallback\", Arial, sans-serif",
-          "fontSize": "89.6px",
-          "fontWeight": "600"
-        }
-      ],
       "a11y": "passed",
       "visualRegression": "decoded-pixels-compared-to-reviewed-technical-baseline",
-      "pixelSha256": "c7c26d93cd9cb0eb092968adf480ff560a238ec2ef307869a668f136feb413dc",
+      "pixelSha256": "30716806628fc26666ad5d02c80105808f6a83a87925ee76bd50bb6bead612cf",
       "imageWidth": 1280,
-      "imageHeight": 5687
+      "imageHeight": 6102
     },
     {
       "route": "/products",
-      "revision": "99073b5b95439b0aa9ffddcd8f47683b4260e276",
-      "viewport": {
-        "width": 1280,
-        "height": 720
-      },
+      "viewport": { "width": 1280, "height": 720 },
       "dpr": 1,
-      "sha256": "8824ced2b517a571ba0dd9a696e9b16ae81bcc8368162da00781ec9ed54f2478",
-      "bytes": 153830,
+      "bytes": 180958,
       "mime": "image/png",
-      "fonts": [
-        {
-          "tag": "BODY",
-          "fontFamily": "Geist, \"Geist Fallback\", Arial, sans-serif",
-          "fontSize": "16px",
-          "fontWeight": "400"
-        },
-        {
-          "tag": "H1",
-          "fontFamily": "Geist, \"Geist Fallback\", Arial, sans-serif",
-          "fontSize": "72px",
-          "fontWeight": "600"
-        }
-      ],
       "a11y": "passed",
       "visualRegression": "decoded-pixels-compared-to-reviewed-technical-baseline",
-      "pixelSha256": "81ba334a07a1d2103ab7e988362618a6205ee3cffb09ce4880a306767130a531",
+      "pixelSha256": "c0bc709eb1ecc5495d95e8907cd80fd0554185161395898222d2b79c97473ff1",
       "imageWidth": 1280,
-      "imageHeight": 1738
+      "imageHeight": 1721
     },
     {
       "route": "/studio/templates",
-      "revision": "99073b5b95439b0aa9ffddcd8f47683b4260e276",
-      "viewport": {
-        "width": 1280,
-        "height": 720
-      },
+      "viewport": { "width": 1280, "height": 720 },
       "dpr": 1,
-      "sha256": "801de369891b4a23d161929d05e3df8e1ca92f3bf93309d2f0b7c2613bf283bc",
-      "bytes": 634270,
+      "bytes": 740759,
       "mime": "image/png",
-      "fonts": [
-        {
-          "tag": "BODY",
-          "fontFamily": "Geist, \"Geist Fallback\", Arial, sans-serif",
-          "fontSize": "16px",
-          "fontWeight": "400"
-        },
-        {
-          "tag": "H1",
-          "fontFamily": "Geist, \"Geist Fallback\", Arial, sans-serif",
-          "fontSize": "74.24px",
-          "fontWeight": "500"
-        }
-      ],
       "a11y": "passed",
       "visualRegression": "decoded-pixels-compared-to-reviewed-technical-baseline",
-      "pixelSha256": "48d66c96e3f0df974397eded95d07f23e204fdc6f5708007a782aacbc0cdbbca",
+      "pixelSha256": "af21b5d622bed14d0cd720d9a6a7028c6e1738a62c2e213b4b3aa9c34ae375ee",
       "imageWidth": 1280,
-      "imageHeight": 3267
+      "imageHeight": 3294
     },
     {
       "route": "/",
-      "revision": "99073b5b95439b0aa9ffddcd8f47683b4260e276",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
+      "viewport": { "width": 390, "height": 844 },
       "dpr": 1,
-      "sha256": "9fe2dada10bbbaeaf458c2270cf2834c3995e7432e4f29c45e274a944eeffa94",
-      "bytes": 700856,
+      "bytes": 804714,
       "mime": "image/png",
-      "fonts": [
-        {
-          "tag": "BODY",
-          "fontFamily": "Geist, \"Geist Fallback\", Arial, sans-serif",
-          "fontSize": "16px",
-          "fontWeight": "400"
-        },
-        {
-          "tag": "H1",
-          "fontFamily": "Geist, \"Geist Fallback\", Arial, sans-serif",
-          "fontSize": "48px",
-          "fontWeight": "600"
-        }
-      ],
       "a11y": "passed",
       "visualRegression": "decoded-pixels-compared-to-reviewed-technical-baseline",
-      "pixelSha256": "79c02914fd5cebb59d8306fa75bcfa5e6bcc640c0b20c0ee7833d3019c07ecce",
+      "pixelSha256": "20b46b77b14ef82b4633f11532c5664f0e530d83409b0d7f7a27c609b181c66d",
       "imageWidth": 390,
-      "imageHeight": 6530
+      "imageHeight": 9314
     },
     {
       "route": "/products",
-      "revision": "99073b5b95439b0aa9ffddcd8f47683b4260e276",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
+      "viewport": { "width": 390, "height": 844 },
       "dpr": 1,
-      "sha256": "300942a99660a1ba453f39512a52dfc8f5382ae880398f9a466a1eb74d147855",
-      "bytes": 142747,
+      "bytes": 165779,
       "mime": "image/png",
-      "fonts": [
-        {
-          "tag": "BODY",
-          "fontFamily": "Geist, \"Geist Fallback\", Arial, sans-serif",
-          "fontSize": "16px",
-          "fontWeight": "400"
-        },
-        {
-          "tag": "H1",
-          "fontFamily": "Geist, \"Geist Fallback\", Arial, sans-serif",
-          "fontSize": "48px",
-          "fontWeight": "600"
-        }
-      ],
       "a11y": "passed",
       "visualRegression": "decoded-pixels-compared-to-reviewed-technical-baseline",
-      "pixelSha256": "4b42faeb4bcd5f125fdac6ff67efabb14ce3a692eb217fad8d79133b4db6d0ea",
+      "pixelSha256": "be77c934991d9e3145ee6b390aa154a727466f96cba19510078b8313da8e40e0",
       "imageWidth": 390,
-      "imageHeight": 2753
+      "imageHeight": 3023
     },
     {
       "route": "/studio/templates",
-      "revision": "99073b5b95439b0aa9ffddcd8f47683b4260e276",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
+      "viewport": { "width": 390, "height": 844 },
       "dpr": 1,
-      "sha256": "3d942fa0b0330c15760773a3c8999d64be6aadf916ad408dfcbb0e75d18dde17",
-      "bytes": 452307,
+      "bytes": 505521,
       "mime": "image/png",
-      "fonts": [
-        {
-          "tag": "BODY",
-          "fontFamily": "Geist, \"Geist Fallback\", Arial, sans-serif",
-          "fontSize": "16px",
-          "fontWeight": "400"
-        },
-        {
-          "tag": "H1",
-          "fontFamily": "Geist, \"Geist Fallback\", Arial, sans-serif",
-          "fontSize": "39px",
-          "fontWeight": "500"
-        }
-      ],
       "a11y": "passed",
       "visualRegression": "decoded-pixels-compared-to-reviewed-technical-baseline",
-      "pixelSha256": "5a04889f3a35d88bd47d21c39b9291b462c7c65f321ee6dbb8d1561370f9d08d",
+      "pixelSha256": "d629eebdac0e7b0cb15b611569ec78675d6917e981909778083bfedd834b2c55",
       "imageWidth": 390,
-      "imageHeight": 4899
+      "imageHeight": 5060
     }
   ]
 }

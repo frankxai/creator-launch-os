@@ -38,3 +38,27 @@ test('commercial captures reject stale revisions, unsafe names and modified byte
  const modified=Buffer.from(bytes);modified[9]=1;assert.throws(()=>verifyCapture(record,modified,'revision-a'),/bytes differ/);
  assert.throws(()=>verifyCapture({...record,viewport:{width:600,height:600}},bytes,'revision-a'),/dimensions/);
 });
+
+test('Figma-ready SVG exports and VIS provenance sidecars follow Territory B and safety rules', async()=>{
+ const {readFileSync,existsSync}=await import('node:fs');
+ const {createHash}=await import('node:crypto');
+ for(const svgPath of ['public/exports/figma/creator-launch-os-kit-cover.svg','public/exports/figma/creator-launch-os-architecture-sheet.svg']){
+  const svg=readFileSync(new URL(`../${svgPath}`,import.meta.url),'utf8');
+  assert.match(svg,/^<svg\s/);
+  assert.match(svg,/<\/svg>\s*$/);
+  assert.match(svg,/#fbf9f5/);
+  assert.match(svg,/#221f1b/);
+  assert.match(svg,/#c8322a/);
+  assert.doesNotMatch(svg,/<foreignObject|<script|https?:\/\/[^"']+\.(?:png|jpg|webp)/i);
+ }
+ for(const img of ['public/images/creator-launch-kit-cover.webp','public/images/launch-desk-still-life.webp']){
+  const sidecarPath=new URL(`../${img}.vis.provenance.json`,import.meta.url);
+  assert.equal(existsSync(sidecarPath),true,`${img} must carry a VIS provenance sidecar`);
+  const sidecar=JSON.parse(readFileSync(sidecarPath,'utf8'));
+  const actualSha=createHash('sha256').update(readFileSync(new URL(`../${img}`,import.meta.url))).digest('hex');
+  assert.equal(sidecar.schema_version,'1.0.0');
+  assert.equal(sidecar.asset.relative_path,img);
+  assert.equal(sidecar.asset.sha256,actualSha,`${img} provenance SHA-256 must match disk bytes`);
+  assert.doesNotMatch(JSON.stringify(sidecar),/C:\\\\Users\\\\frank|\/Users\/frank/i,'No workstation path in MIT sidecar');
+ }
+});

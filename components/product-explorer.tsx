@@ -36,10 +36,10 @@ export function ProductExplorer({ products }: { products: Product[] }) {
               type="button"
               aria-pressed={category === item}
               onClick={() => setCategory(item)}
-              className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${
+              className={`press-action min-h-11 px-4 py-2 text-sm font-medium transition-colors ${
                 category === item
-                  ? "bg-ink text-paper"
-                  : "border border-ink/15 bg-transparent text-ink/65 hover:border-ink/35 hover:text-ink"
+                  ? "border border-ink bg-ink text-paper"
+                  : "border border-line bg-paper-bright text-ink/80 hover:border-ink hover:text-ink"
               }`}
             >
               {item}
@@ -49,20 +49,20 @@ export function ProductExplorer({ products }: { products: Product[] }) {
 
         <label className="relative block w-full sm:w-72">
           <span className="sr-only">Search releases</span>
-          <Search className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-muted" aria-hidden="true" />
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted" aria-hidden="true" />
           <input
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search releases"
-            className="min-h-11 w-full rounded-full border border-ink/15 bg-paper-bright py-2 pl-11 pr-11 text-sm outline-none transition-colors placeholder:text-muted focus:border-blue"
+            className="min-h-11 w-full border border-ink/25 bg-paper-bright py-2 pl-10 pr-10 text-sm text-ink outline-none transition-colors placeholder:text-muted focus:border-focus"
           />
           {query ? (
             <button
               type="button"
               onClick={() => setQuery("")}
               aria-label="Clear search"
-              className="absolute right-2 top-1/2 grid size-8 -translate-y-1/2 place-items-center rounded-full text-muted hover:bg-ink/5 hover:text-ink"
+              className="absolute right-1.5 top-1/2 grid size-8 -translate-y-1/2 place-items-center text-muted hover:bg-paper-laid hover:text-ink"
             >
               <X className="size-4" aria-hidden="true" />
             </button>
@@ -70,8 +70,8 @@ export function ProductExplorer({ products }: { products: Product[] }) {
         </label>
       </div>
 
-      <p className="mt-5 font-mono text-[11px] tracking-[0.14em] text-muted" aria-live="polite">
-        {filteredProducts.length} {filteredProducts.length === 1 ? "release" : "releases"}
+      <p className="mt-5 font-mono text-xs text-muted" aria-live="polite">
+        {filteredProducts.length} {filteredProducts.length === 1 ? "sample release" : "sample releases"}
       </p>
 
       {filteredProducts.length > 0 ? (
@@ -81,15 +81,15 @@ export function ProductExplorer({ products }: { products: Product[] }) {
           ))}
         </div>
       ) : (
-        <div className="mt-6 rounded-[1.5rem] border border-dashed border-ink/25 p-10 text-center">
-          <p className="font-serif text-3xl">No release matches that signal.</p>
+        <div className="mt-6 border border-dashed border-ink/30 bg-paper-bright p-10 text-center">
+          <p className="font-serif text-3xl text-ink">No sample release matches that query.</p>
           <button
             type="button"
             onClick={() => {
               setCategory("All")
               setQuery("")
             }}
-            className="mt-5 rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-paper"
+            className="press-action mt-5 min-h-11 bg-ink px-5 py-2.5 text-sm font-medium text-paper"
           >
             Reset the collection
           </button>

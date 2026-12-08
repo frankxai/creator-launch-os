@@ -1,59 +1,61 @@
-import { Check, Circle, Radio } from "lucide-react"
+import { Check, Circle, FileCheck2 } from "lucide-react"
 
-const releaseSteps = [
-  { label: "Offer is specific", detail: "One audience · one outcome", done: true },
-  { label: "Delivery tested", detail: "Clean-account run complete", done: true },
-  { label: "Proof attached", detail: "3 field notes linked", done: true },
-  { label: "Release window", detail: "Thursday · 09:00 UTC", done: false },
+const rehearsalSteps = [
+  { label: "order.paid HMAC verified", detail: "Entitlement ent_fixture_01 active", done: true },
+  { label: "Signed ZIP download matched", detail: "SHA-256 matches kit receipt.json", done: true },
+  { label: "order.refunded processed", detail: "Delivery link returns 410 E_REVOKED", done: true },
+  { label: "Live merchant & price lock", detail: "Awaiting owner decision in offer.facts.json", done: false },
 ] as const
 
 export function LaunchConsole() {
   return (
-    <div className="overflow-hidden rounded-[1.75rem] bg-ink text-paper shadow-[0_28px_80px_rgba(26,27,22,0.22)]">
-      <div className="flex items-center justify-between border-b border-white/10 px-5 py-4 sm:px-6">
-        <div className="flex items-center gap-2">
-          <Radio className="size-4 text-acid" aria-hidden="true" />
-          <span className="font-mono text-[11px] tracking-[0.16em] text-white/70">Release 01</span>
+    <div className="register-plate border border-ink bg-ink text-paper shadow-[0_24px_60px_rgba(34,31,27,0.14)]">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-paper/15 px-5 py-3.5 sm:px-6">
+        <div className="flex min-w-0 items-center gap-2.5">
+          <FileCheck2 className="size-4 shrink-0 text-paper/80" aria-hidden="true" />
+          <span className="[overflow-wrap:anywhere] font-mono text-xs text-paper/85">Rehearsal specimen · sku_creator_launch_os_v1</span>
         </div>
-        <span className="rounded-full border border-white/15 px-2.5 py-1 font-mono text-[10px] text-white/55">
+        <span className="shrink-0 border border-paper/25 px-2.5 py-0.5 font-mono text-[11px] text-paper/80">
           Demo data
         </span>
       </div>
 
-      <div className="poster-grid p-5 sm:p-7">
-        <div className="border-b border-white/10 pb-6">
-          <p className="font-serif text-3xl leading-none sm:text-4xl">The Systems Field Guide</p>
-          <div className="mt-5 flex items-end justify-between gap-5">
-            <p className="max-w-xs text-sm leading-6 text-white/55">
-              A small release with a complete proof, delivery, and learning loop.
+      <div className="poster-grid p-4 sm:p-5">
+        <div className="border-b border-paper/15 pb-4">
+          <p className="font-serif text-2xl leading-tight text-paper sm:text-3xl">
+            Checkout to delivery to revocation
+          </p>
+          <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
+            <p className="max-w-xs text-sm leading-6 text-paper/75">
+              Same HMAC state machine run by <code className="bg-paper/10 px-1.5 py-0.5 font-mono text-xs text-paper">pnpm commerce:rehearse</code>.
             </p>
-            <span className="font-mono text-4xl text-acid">92%</span>
+            <span className="font-mono text-xs text-paper/90">Test mode · Net $0</span>
           </div>
         </div>
 
-        <ol className="divide-y divide-white/10">
-          {releaseSteps.map((step) => (
-            <li key={step.label} className="flex items-start gap-3 py-4">
-              <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border border-white/20">
+        <ol className="divide-y divide-paper/15">
+          {rehearsalSteps.map((step) => (
+            <li key={step.label} className="flex items-start gap-3 py-2.5">
+              <span className="mt-0.5 grid size-5 shrink-0 place-items-center border border-paper/25">
                 {step.done ? (
-                  <Check className="size-3 text-acid" aria-hidden="true" />
+                  <Check className="size-3.5 text-paper" aria-hidden="true" />
                 ) : (
-                  <Circle className="size-2.5 text-coral" aria-hidden="true" />
+                  <Circle className="size-2.5 fill-signal text-signal" aria-hidden="true" />
                 )}
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block text-sm font-medium">{step.label}</span>
-                <span className="mt-1 block text-xs text-white/58">{step.detail}</span>
+                <span className="block text-sm font-medium text-paper">{step.label}</span>
+                <span className="mt-0.5 block text-xs text-paper/70">{step.detail}</span>
               </span>
-              <span className="font-mono text-[10px] tracking-wider text-white/55">
-                {step.done ? "Ready" : "Next"}
+              <span className="font-mono text-[11px] text-paper/75">
+                {step.done ? "Verified" : "Gated"}
               </span>
             </li>
           ))}
         </ol>
 
-        <div className="signal-line mt-2 h-1.5 overflow-hidden rounded-full bg-white/10">
-          <div className="h-full w-[92%] rounded-full bg-acid" />
+        <div className="mt-3 border-t border-paper/15 pt-3 [overflow-wrap:anywhere] font-mono text-[11px] text-paper/70">
+          Receipt marker: TEST_REHEARSAL_PASSED_NOT_A_SALE
         </div>
       </div>
     </div>

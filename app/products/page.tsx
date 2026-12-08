@@ -10,15 +10,18 @@ export const metadata: Metadata = {
 
 export default function ProductsPage() {
   return (
-    <main id="main-content" className="py-16 sm:py-24">
+    <main id="main-content" className="py-14 sm:py-20">
       <div className="shell">
         <div className="max-w-4xl">
-          <p className="eyebrow text-muted">Release library / sample content</p>
-          <h1 className="text-balance mt-5 text-5xl font-semibold tracking-[-0.05em] sm:text-7xl">
+          <p className="eyebrow inline-flex items-center gap-2 text-signal-ink">
+            <span aria-hidden="true" className="inline-block size-2 rounded-full bg-signal" />
+            Sample release library
+          </p>
+          <h1 className="text-balance mt-5 font-serif text-5xl font-normal leading-[0.98] tracking-[-0.02em] text-ink sm:text-6xl">
             Products with enough detail to make a decision.
           </h1>
-          <p className="mt-7 max-w-2xl text-lg leading-8 text-ink/62">
-            Each release explains its format, delivery, contents, outcomes, and update date before asking for a purchase.
+          <p className="mt-6 max-w-2xl text-base leading-7 text-ink/80 sm:text-lg sm:leading-8">
+            Each sample release explains its format, delivery method, contents, outcomes, and update date before asking for a purchase. Replace these entries in <code className="bg-paper-laid px-1.5 py-0.5 font-mono text-xs">lib/products.ts</code>.
           </p>
         </div>
         <div className="mt-12">

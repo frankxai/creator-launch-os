@@ -2,93 +2,67 @@
 
 [![Template CI](https://github.com/frankxai/creator-launch-os/actions/workflows/ci.yml/badge.svg)](https://github.com/frankxai/creator-launch-os/actions/workflows/ci.yml)
 
-A free, deployable storefront and release studio for independent creators. Built with Next.js 16, TypeScript, Tailwind CSS 4, GSAP, and the App Router.
+A self-hosted Next.js 16 storefront and launch kit for independent technical creators and AI builders who want tested checkout-to-delivery-to-refund plumbing without wasting a weekend on payment glue. Built with Next.js 16, TypeScript, Tailwind CSS 4, GenCreator Territory B typography (`#fbf9f5`, `#221f1b`, `#c8322a`), and GSAP isolated inside the MIT core.
 
-Creator Launch OS is designed around one complete customer path:
+## End-to-end customer path
 
-`Discover → Understand → Choose → Checkout handoff → Delivery`
+`Discover (/) → Free proof < 10 min (/proof) → 4-field priceBand waitlist (/kit) → HMAC delivery rehearsal < 60 min → First win`
 
-The repository also includes a sample `/studio` route so the public storefront and the operating work behind it stay connected.
-
-## Deploy
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Ffrankxai%2Fcreator-launch-os&project-name=creator-launch-os&repository-name=creator-launch-os)
-
-No environment variables are required. Vercel supplies the project production domain automatically. Without checkout URLs, the template uses an explicit demo checkout and never pretends to take payment.
-
-## Run locally
+## Verify free in under 10 minutes (zero secrets)
 
 ```bash
-pnpm install
-pnpm dev
+git clone https://github.com/frankxai/creator-launch-os
+cd creator-launch-os
+pnpm install --frozen-lockfile
+pnpm verify
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
-
-## Make it yours
-
-1. Replace the releases in `lib/products.ts`.
-2. Update the brand in `lib/site.ts`; set `NEXT_PUBLIC_SITE_URL` only for a custom canonical domain and `NEXT_PUBLIC_CONTACT_EMAIL` only for a real public inbox.
-3. Add HTTPS hosted checkout URLs using `.env.example` as the contract.
-4. Replace the sample studio metrics with your real, privacy-safe operating data.
-5. Run `pnpm verify` before publishing.
-
-HTTPS checkout URLs without embedded credentials may be used in `NEXT_PUBLIC_CHECKOUT_*_URL`. Invalid values fall back to the no-payment preview. Provider API keys, webhook secrets, customer records, and fulfillment credentials must remain server-side and are intentionally outside this free starter.
-
-## Work with v0
-
-Import the GitHub repository using v0 Git Import, which creates its own branch for changes. Then paste the reviewed prompt from [`docs/V0-BUILD-BRIEF.md`](docs/V0-BUILD-BRIEF.md). Use prompts for structural changes and Design Mode for visual adjustments.
-
-The repository includes `components.json`, explicit design tokens, real sample density, and small Client Component boundaries so v0 can iterate without replacing the product architecture. v0 owns static hierarchy, responsive composition, component variants, and interaction hooks. Final movement stays in the canonical repository through `HomeMotion`, one hero timeline, and one operating narrative.
-
-Read [`docs/PREMIUM-HOME-PAGE-SPEC.md`](docs/PREMIUM-HOME-PAGE-SPEC.md) before changing the composition and [`docs/GSAP-SCENE-BRIEF.md`](docs/GSAP-SCENE-BRIEF.md) before changing motion. Both mobile and `prefers-reduced-motion` routes are product requirements.
+No environment variables are required. Without checkout or waitlist storage credentials, `/kit` renders `"Available soon"`, `/api/commerce/*` returns `503 available_soon`, and `/api/waitlist` fails closed with `503 storage_unconfigured`.
 
 ## Routes
 
 | Route | Purpose |
 | --- | --- |
-| `/` | Editorial storefront and template explanation |
-| `/products` | Searchable product catalog |
+| `/` | GenCreator Territory B storefront discovery and real kit specimen overview |
+| `/proof` | 10-minute free proof, 60-minute rehearsal walkthrough, agent presets, and ShipFast comparison |
+| `/kit` | Free MIT core vs Commercial Kit, full disk inventory, and 4-field `priceBand` waitlist |
+| `/products` | Searchable sample release catalog |
 | `/products/[slug]` | Product decision page |
 | `/checkout/[slug]` | Safe no-payment fallback when checkout is not configured |
-| `/studio` | Clearly labeled sample operating view |
-| `/kit` | Free core vs Commercial Kit; "Available soon" until commerce is configured and proven |
-| `/api/commerce/webhook`, `/api/commerce/delivery` | Commerce adapter endpoints; refuse every request while `COMMERCE_MODE` is off |
-| `/api/health` | Deployment health response |
+| `/studio` | Clearly labeled sample operating view (`/studio/templates` interactive atelier) |
+| `/delivery-proof/index.html` | Offline browser SHA-256 comparison workbench + `delivery-proof.pdf` + `verification-skill.zip` |
+| `/api/waitlist` | Fail-closed 4-field demand capture (`email`, `priceBand`, `role`, `reason`) supporting Upstash KV or Supabase |
+| `/api/commerce/webhook`, `/api/commerce/delivery` | HMAC webhook and signed delivery endpoints; refuse all requests while `COMMERCE_MODE` is off |
+| `/api/health` | Deployment health endpoint |
 
-## Verification
+## Execution intelligence & agent presets
 
-```bash
-pnpm type-check
-pnpm lint
-pnpm test
-pnpm build
-```
-
-The release receipt is tracked in `template.manifest.json`. A maturity label is a claim: update it only when the corresponding checks have passed.
-
-## Commerce adapter
-
-`lib/commerce/` runs one merchant-agnostic loop: a verified webhook becomes an order and an entitlement, a signed link opens delivery, and a refund revokes it. With nothing configured it is off. Test mode accepts only signed fixture events and is refused on production deployments:
+Point any local or cloud coding agent at [`public/agent-manifest.json`](public/agent-manifest.json), [`offer.facts.json`](offer.facts.json), and [`docs/AGENT-EXECUTION-CONTRACT.md`](docs/AGENT-EXECUTION-CONTRACT.md).
 
 ```bash
-pnpm build
-COMMERCE_MODE=test COMMERCE_MERCHANT=fixture COMMERCE_WEBHOOK_SECRET=<32+ chars> COMMERCE_DELIVERY_SECRET=<32+ chars> pnpm start
-COMMERCE_WEBHOOK_SECRET=<same> pnpm commerce:rehearse http://localhost:3000
+node scripts/launch-agent.mjs preset-manifest
+node scripts/launch-agent.mjs verify-offer offer.facts.json
+node scripts/launch-agent.mjs verify-telemetry <events.jsonl>
+node scripts/launch-agent.mjs verify-delivery <receipt.json> <artifact> [--member <path>]
 ```
 
-`/kit` reads its availability at build time. No live merchant adapter ships yet; see `docs/release/READINESS.md`.
+## Commercial Kit & rehearsal (< 60 min)
 
-## Delivery package
+```bash
+pnpm package:kit
+pnpm build
+COMMERCE_MODE=test COMMERCE_MERCHANT=fixture COMMERCE_WEBHOOK_SECRET=<32+ chars> COMMERCE_DELIVERY_SECRET=<32+ chars> COMMERCE_TEST_KIT_REVISION=<40-hex> COMMERCE_TEST_KIT_SHA256=<64-hex> pnpm start
+COMMERCE_WEBHOOK_SECRET=<same> COMMERCE_TEST_KIT_SHA256=<same> pnpm commerce:rehearse http://127.0.0.1:3000
+```
 
-Run `pnpm package:release` from a clean commit to create a versioned source ZIP, SHA-256 checksums and an exact-commit receipt. See [release packaging](docs/RELEASE-PACKAGING.md) for reproduction and review. Template CI also makes this package available as a downloadable workflow artifact.
+## Exports & design handoff
+
+- **7-Day Launch Playbook PDF**: rebuild via `pnpm pdf:playbook` (`commercial/kit/01-launch-playbook.pdf`)
+- **Notion-importable launch desk**: `commercial/kit/07-notion-import-desk/` (`Import → Markdown & CSV`)
+- **Figma-ready SVGs**: `public/exports/figma/creator-launch-os-kit-cover.svg` and `creator-launch-os-architecture-sheet.svg`
+- **v0 landing prompt**: [`prompts/v0-territory-b-landing.md`](prompts/v0-territory-b-landing.md) and [`docs/V0-BUILD-BRIEF.md`](docs/V0-BUILD-BRIEF.md)
+- **Competitor evidence**: [`docs/SHIPFAST-COMPARISON.md`](docs/SHIPFAST-COMPARISON.md)
 
 ## License
 
-The repository is MIT, except `commercial/`, which holds the draft Commercial Kit and its proposed terms (see `commercial/README.md`). `pnpm package:release` never includes `commercial/`; `pnpm package:kit` packages it separately.
-
-MIT. Use it for personal or commercial projects. Attribution is appreciated but not required.
-
-## Release review
-
-See [release evidence and channels](docs/release/README.md), [offline setup guide](docs/release/setup.html), [component contracts](docs/release/COMPONENTS.md), [rights metadata](release/rights.json) and [changelog](CHANGELOG.md). Packaging is a review candidate; publication requires separate approval.
+The repository outside `commercial/` is **MIT**. GSAP stays strictly in the free MIT core (`components/home-motion.tsx` and `components/template-preview.tsx`) and never enters `commercial/kit/`. `commercial/` holds the draft Commercial Kit and its pending terms (`commercial/LICENSE-DRAFT.md`).

@@ -4,20 +4,16 @@ import { products } from "@/lib/products"
 import { siteConfig } from "@/lib/site"
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const routes = ["", "/products", "/studio", "/kit"]
+  const staticRoutes = ["", "/proof", "/kit", "/products", "/studio"]
 
   return [
-    ...routes.map((route) => ({
-      url: `${siteConfig.url}${route}`,
-      lastModified: new Date("2026-08-25"),
-      changeFrequency: route === "" ? ("weekly" as const) : ("monthly" as const),
-      priority: route === "" ? 1 : 0.8,
+    ...staticRoutes.map((path) => ({
+      url: `${siteConfig.url}${path}`,
+      lastModified: new Date("2026-12-08"),
     })),
     ...products.map((product) => ({
       url: `${siteConfig.url}/products/${product.slug}`,
-      lastModified: new Date("2026-08-25"),
-      changeFrequency: "monthly" as const,
-      priority: product.featured ? 0.9 : 0.7,
+      lastModified: new Date("2026-12-08"),
     })),
   ]
 }
