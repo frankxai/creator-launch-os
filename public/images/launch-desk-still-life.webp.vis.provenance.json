@@ -1,0 +1,46 @@
+{
+  "$schema": "https://frankx.ai/schemas/vis-provenance-sidecar.schema.json",
+  "schema_version": "1.0.0",
+  "asset": {
+    "asset_id": "sha256:886e9bb3be4b5c6e",
+    "media_type": "image",
+    "sha256": "886e9bb3be4b5c6e14f8cbc10b18e4c8f0557d6b0764d9e33f21746607f3d93b",
+    "local_path": null,
+    "relative_path": "public/images/launch-desk-still-life.webp"
+  },
+  "generation": {
+    "provider": "antigravity",
+    "model": "gemini-3.1-flash-image",
+    "prompt": "Editorial overhead three-quarter studio still-life photograph resting on a seamless surface of warm uncoated off-white paper (#fbf9f5). In the center, an open flat-lay matte charcoal-black linen hardcover notebook (#221f1b) lies open with completely blank thick cream archival pages showing only faint thin grey margin rules and zero text. Beside the notebook sit neatly folded heavy cream paper folios, a minimalist slim brushed brass pen, and a single small crimson-red (#c8322a) paper tab bookmarking the page fold. Illuminated by soft natural morning window light from the side, casting crisp delicate shadows and revealing natural paper and linen tactile grain. Minimalist architectural composition, shot on medium format camera. Completely blank paper with zero text, zero letters, zero typography, zero watermarks, zero screens, zero laptops, zero people.",
+    "negative_prompt": "text, letters, typography, watermarks, screens, laptops, people, neon, 3d chrome",
+    "seed": null,
+    "settings": {
+      "brand": "gencreator",
+      "territory": "B: new creative publishing",
+      "aspect_ratio": "16:9",
+      "width": 1376,
+      "height": 768,
+      "converted_with": "sharp-webp-q86"
+    },
+    "output_paths": [
+      "public/images/launch-desk-still-life.webp"
+    ],
+    "created_at": "2026-12-08T03:36:00.000Z"
+  },
+  "agent": {
+    "coding_agent": "antigravity",
+    "repo": "creator-launch-os",
+    "session_ref": null,
+    "summary": "Editorial still life for Creator Launch OS landing and proof pages under GenCreator Territory B."
+  },
+  "evaluation": {
+    "brand": "gencreator",
+    "status": "approved",
+    "reviewed_by": "flagship-product-lead",
+    "notes": "Inspected full image visually: warm uncoated paper ground, matte charcoal linen notebook with clean ruled blank cream pages, folded folios, brass pen, single crimson edition tab, zero fake text."
+  },
+  "rights": {
+    "rights_status": "generated-owned",
+    "license": "Repository MIT / GenCreator brand review pending"
+  }
+}

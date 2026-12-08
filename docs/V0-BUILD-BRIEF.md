@@ -1,18 +1,17 @@
 # v0 build brief
 
-Use this brief after importing the repository into v0. It is designed for structural iteration; use v0 Design Mode for spacing, type, and color adjustments after the flow works.
+Use this brief after importing the repository into v0 (or copy `prompts/v0-territory-b-landing.md`). It is designed for structural iteration while keeping the GenCreator Territory B design system and GSAP motion boundary intact.
 
 ## Product
 
-Creator Launch OS is a Next.js 16 App Router storefront and release studio for digital-product creators, authors, educators, and independent communities.
+Creator Launch OS is a Next.js 16 App Router storefront and release studio for indie builders and technical creators shipping digital products.
 
 ## Design direction
 
-- Editorial operating system, not generic SaaS
-- Warm paper background, near-black ink, one coral signal, one acid readiness color, and one blue focus color
-- Geist for interface and mono labels; Newsreader only for editorial emphasis
-- Strong ruled layouts and publication covers instead of walls of identical glass cards
-- One primary action per surface
+- GenCreator Territory B — new creative publishing: light uncoated paper (`#fbf9f5`), laid paper (`#f4f0e7`), warm charcoal ink (`#221f1b`), hairline rule (`#d5cfc2`), and single spot crimson (`#c8322a`)
+- Instrument Serif for editorial headlines; Instrument Sans for reading, product controls, and evidence; IBM Plex Mono for SKUs, hashes, timestamps, and CLI commands
+- Sentence case everywhere; zero uppercase display labels
+- Strong ruled layouts and real kit specimens instead of identical glass cards or generic SaaS blocks
 - No decorative dashboard charts, fake customer logos, fabricated revenue, emojis in UI chrome, or purple-gradient AI styling
 - v0 owns static composition and stable `data-*` interaction hooks; the canonical repository owns final GSAP movement
 - Motion remains understandable when removed and is fully bypassed under `prefers-reduced-motion`
@@ -20,18 +19,16 @@ Creator Launch OS is a Next.js 16 App Router storefront and release studio for d
 ## Technical boundaries
 
 - Keep pages as Server Components unless interaction requires a Client Component
-- Keep the catalog in `lib/products.ts`
+- Keep the catalog in `lib/products.ts` and offer facts in `offer.facts.json`
 - Preserve strict TypeScript and the zero-secret default deployment path
 - Never expose provider secrets through `NEXT_PUBLIC_*`
-- Hosted checkout URLs are optional; absent URLs must continue to show the explicit demo checkout
+- Hosted checkout URLs and persistent waitlist storage are optional; absent variables must fail closed cleanly (`/kit` shows "Available soon" and waitlist reports `503 storage_unconfigured`)
 - Keep loading, empty, error, not-found, metadata, sitemap, robots, and health states working
-- Use Lucide icons and the existing Tailwind token names
-- Preserve the reviewed `HomeMotion` GSAP boundary; do not add a second animation library or move the whole page into a Client Component
-- Do not introduce a database, auth provider, or payment SDK without a separately reviewed requirement
+- Preserve the reviewed `HomeMotion` GSAP boundary (`components/home-motion.tsx`) strictly inside the MIT core; do not add a second animation library or move GSAP into `commercial/kit/`
 
 ## First v0 iteration prompt
 
-> Review this imported repository as a senior product designer and Next.js engineer. Preserve the product contract, editorial design system, `HomeMotion` boundary, and existing `data-*` motion hooks. Improve only static hierarchy, responsive composition, component variants, and interaction affordances. Verify home → products → product detail → demo checkout and home → studio on mobile and desktop. Do not author or replace GSAP code. Do not add features, dependencies, gradients, fake metrics, testimonials, generic glass-card grids, or decorative bubble fields. Return a concise change log and call out any production claim that is not backed by code.
+> Review this imported repository as a senior product designer and Next.js engineer. Preserve the product contract, GenCreator Territory B editorial design system, `HomeMotion` boundary, and existing `data-*` motion hooks. Improve only static hierarchy, responsive composition, component variants, and interaction affordances. Verify `/`, `/proof`, `/kit`, `/products`, `/products/[slug]`, and `/studio` on mobile and desktop. Do not author or replace GSAP code. Do not add features, dependencies, gradients, fake metrics, testimonials, generic glass-card grids, or decorative bubble fields. Return a concise change log and call out any production claim that is not backed by code.
 
 ## Canonical motion handoff
 
