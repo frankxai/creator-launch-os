@@ -212,7 +212,7 @@ export default async function KitPage() {
                 {specimens.map((item) => (
                   <tr key={item.path} className="align-top">
                     <td className="p-3 font-mono text-xs font-medium text-ink md:whitespace-nowrap">{item.group}</td>
-                    <td className="max-w-[240px] p-3 [overflow-wrap:anywhere] font-mono text-xs text-ink">{item.path}</td>
+                    <td className="md:max-w-[240px] lg:max-w-none p-3 [overflow-wrap:anywhere] font-mono text-xs text-ink">{item.path}</td>
                     <td className="p-3 text-muted">{item.format}</td>
                     <td className="p-3 font-mono text-xs text-muted whitespace-nowrap">{formatBytes(item.bytes)}</td>
                     <td className="p-3 text-ink/85">{item.purpose}</td>

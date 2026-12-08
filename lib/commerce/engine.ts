@@ -1,7 +1,7 @@
 import { createHmac, timingSafeEqual } from "node:crypto"
 
 /**
- * Merchant-agnostic commerce loop: order ΓåÆ entitlement ΓåÆ delivery ΓåÆ refund.
+ * Merchant-agnostic commerce loop: order → entitlement → delivery → refund.
  *
  * Self-contained on purpose (only node:crypto) so the contract tests can run the
  * whole loop against fixtures without a framework, a network or a merchant

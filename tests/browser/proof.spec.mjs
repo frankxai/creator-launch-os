@@ -88,14 +88,17 @@ test("home page renders cleanly in Territory B at 1440px and 390px with keyboard
   await page.keyboard.press("Tab")
   await expect(page.locator(":focus")).toHaveText("Skip to content")
 
-  for (const route of ["/products/systems-field-guide", "/studio", "/checkout/systems-field-guide"]) {
-    const res = await page.goto(route, { waitUntil: "networkidle" })
-    expect(res.status()).toBe(200)
-    await page.evaluate(() => document.fonts.ready)
-    expect(
-      await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1),
-    ).toBe(true)
-    const a11y = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze()
-    expect(a11y.violations, `Axe violations on ${route}`).toEqual([])
+  for (const route of ["/products/systems-field-guide", "/products/studio-notes", "/studio", "/checkout/systems-field-guide"]) {
+    for (const width of [1440, 390]) {
+      await page.setViewportSize({ width, height: width === 1440 ? 900 : 844 })
+      const res = await page.goto(route, { waitUntil: "networkidle" })
+      expect(res.status()).toBe(200)
+      await page.evaluate(() => document.fonts.ready)
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1),
+      ).toBe(true)
+      const a11y = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze()
+      expect(a11y.violations, `Axe violations on ${route} at ${width}px`).toEqual([])
+    }
   }
 })

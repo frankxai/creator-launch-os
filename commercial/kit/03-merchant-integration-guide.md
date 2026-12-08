@@ -35,10 +35,11 @@ Secrets live in your host's encrypted environment settings, never in the reposit
 
 ## Rehearsal
 
-1. `pnpm build`
-2. Start with test settings: `COMMERCE_MODE=test COMMERCE_MERCHANT=fixture COMMERCE_WEBHOOK_SECRET=<32+ chars> COMMERCE_DELIVERY_SECRET=<32+ chars> pnpm start`
-3. In another terminal: `COMMERCE_WEBHOOK_SECRET=<same> node scripts/commerce-rehearsal.mjs http://localhost:3000`
-4. The script posts the paid fixture, opens the delivery link, posts the refund and confirms the link is revoked. It prints a receipt.
+1. Package the kit cleanly and note `source.revision` and `artifact.sha256` from `dist/kit/<stem>/receipt.json`: `pnpm package:kit`
+2. Build: `pnpm build`
+3. Start loopback test mode: `COMMERCE_MODE=test COMMERCE_MERCHANT=fixture COMMERCE_WEBHOOK_SECRET=<32+ chars> COMMERCE_DELIVERY_SECRET=<32+ chars> COMMERCE_TEST_KIT_REVISION=<40-hex> COMMERCE_TEST_KIT_SHA256=<64-hex> pnpm start`
+4. In another terminal: `COMMERCE_WEBHOOK_SECRET=<same> COMMERCE_TEST_KIT_SHA256=<same> node scripts/commerce-rehearsal.mjs http://127.0.0.1:3000`
+5. The script posts the paid fixture, opens the delivery link, verifies ZIP SHA-256 bytes, posts the refund, and confirms `410 E_REVOKED`. It prints a `TEST_REHEARSAL_PASSED_NOT_A_SALE` receipt.
 
 Test mode is refused on a production deployment.
 

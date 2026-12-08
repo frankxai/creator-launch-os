@@ -54,7 +54,7 @@ test("short secrets and credential-bearing checkout URLs are rejected", () => {
   assert.deepEqual(config.kitAvailability(runtime), { state: "available-soon" })
 })
 
-test("order ΓåÆ entitlement ΓåÆ delivery ΓåÆ refund runs end to end against fixtures", () => {
+test("order → entitlement → delivery → refund runs end to end against fixtures", () => {
   const runtime = config.readCommerceRuntime(testEnv)
   const store = engine.createMemoryStore()
   const options = { skus: config.fulfilledSkus, mode: runtime.mode }

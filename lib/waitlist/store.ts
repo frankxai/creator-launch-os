@@ -334,8 +334,13 @@ export function createSupabaseWaitlistStore(
       if (!upsertRes.ok) {
         throw new WaitlistStorageError("storage_unavailable", `Supabase write failed (${upsertRes.status})`)
       }
-      const rows = (await upsertRes.json().catch(() => [])) as Array<{ position?: number }>
-      const rowPos = rows[0]?.position
+      let rows: Array<{ position?: number }>
+      try {
+        rows = (await upsertRes.json()) as Array<{ position?: number }>
+      } catch {
+        throw new WaitlistStorageError("storage_unavailable", "Supabase returned an invalid JSON response")
+      }
+      const rowPos = Array.isArray(rows) ? rows[0]?.position : undefined
       const position =
         typeof rowPos === "number" && Number.isFinite(rowPos)
           ? rowPos

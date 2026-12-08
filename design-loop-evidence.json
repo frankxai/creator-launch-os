@@ -57,6 +57,17 @@
       "reason": "768px /kit table Role column clipping, 390px /proof pre-block clipping, Gate/Territory leaks in workbook/CSV/SVG/README, uppercase delivery-proof edition.css, incomplete Axe route coverage, and stale docs/release/evidence/ WebPs."
     }
   ],
+  "independent_critic_pass": {
+    "commit": "9febbd0b4acd4f200ccdaca7c0a24459a24947f4",
+    "score": "19/20",
+    "verdict": "PASS",
+    "follow_up_fixes": [
+      "Aligned verify.py (repackaged verification-skill.zip) and verify.js with /^sku_[a-z0-9_]+$/ custom buyer SKUs",
+      "Removed max-w-[240px] at lg breakpoint in app/kit/page.tsx so filenames never wrap mid-extension on desktop",
+      "Added desktop 1440px Axe WCAG scans for /products/[slug], /products/studio-notes, /studio, and /checkout/[slug]",
+      "Added storage_unavailable throw on non-JSON Supabase 201 and fixed UTF-8 arrow/dash encodings"
+    ]
+  },
   "artifacts": [
     {
       "path_or_url": "app/page.tsx",

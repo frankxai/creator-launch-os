@@ -24,7 +24,7 @@ form.addEventListener("submit", async (event) => {
     const record = JSON.parse(await receipt.text())
     const isCore = record.name === "creator-launch-os" &&
       record.source?.repository === "https://github.com/frankxai/creator-launch-os"
-    const isKit = record.sku_id === "sku_creator_launch_os_v1" &&
+    const isKit = typeof record.sku_id === "string" && /^sku_[a-z0-9_]+$/.test(record.sku_id) &&
       typeof record.version === "string" && /^[0-9]+\.[0-9]+\.[0-9]+$/.test(record.version) &&
       typeof record.source?.revision === "string" &&
       record.artifact?.filename === "creator-launch-os-commercial-kit-" + record.version + "-" + record.source.revision.slice(0, 12) + ".zip"

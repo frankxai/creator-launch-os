@@ -281,6 +281,24 @@ test("Supabase adapter maps REST upsert and count headers", async () => {
   const state = await storeMod.readWaitlistPublicState(runtime, supaStore)
   assert.equal(state.publicCount, 12)
 
+  const badJsonSupa = storeMod.createSupabaseWaitlistStore("https://db.example.invalid", "service-role-secret-1234", async () =>
+    new Response("<html>bad gateway</html>", { status: 201 }),
+  )
+  await assert.rejects(
+    () =>
+      storeMod.submitWaitlistSignal(
+        {
+          email: "supa-html@example.invalid",
+          priceBand: "100-299",
+          role: "studio-agency",
+          reason: "Non-JSON 201 proxy probe",
+          consent: true,
+        },
+        { runtime, store: badJsonSupa },
+      ),
+    (err) => err.code === "storage_unavailable",
+  )
+
   const timedOutSupa = storeMod.createSupabaseWaitlistStore("https://db.example.invalid", "service-role-secret-1234", async () => {
     throw new DOMException("Timed out", "TimeoutError")
   })
